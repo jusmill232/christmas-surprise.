@@ -4,962 +4,341 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f6dce3">
-<title>For Riri | A Christmas Story ♡</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<title>For Riri ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --pink: #e9a7b8;
-  --light-pink: #f9e8ed;
-  --deep-pink: #bd687f;
-  --burgundy: #783b50;
-  --wine: #572d40;
-  --green: #365b4b;
-  --sage: #829d83;
-  --gold: #c6a16b;
-  --cream: #fffaf4;
-  --ink: #604651;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  min-height: 100vh;
-  background: #f8e9ed;
-  color: var(--ink);
-  font-family: 'DM Sans', sans-serif;
-  overflow-x: hidden;
-}
-
-button { font-family: inherit; cursor: pointer; }
-
-.ambient {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse at 15% 20%, #fffafa 0%, transparent 40%),
-    radial-gradient(ellipse at 90% 80%, #edc3cf 0%, transparent 40%),
-    linear-gradient(135deg,#f9e8ed,#f4dce4,#fff7ef);
-}
-
-#snow, #hearts {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 20;
-}
-
-.snowflake {
-  position: absolute;
-  top: -25px;
-  color: white;
-  text-shadow: 0 0 8px #fff;
-  animation: snowfall linear forwards;
-}
-
-@keyframes snowfall {
-  to {
-    transform: translate3d(45px,110vh,0) rotate(360deg);
-    opacity: .1;
-  }
-}
-
-.heart {
-  position: absolute;
-  bottom: -30px;
-  color: #bd687f;
-  animation: heartRise linear forwards;
-}
-
-@keyframes heartRise {
-  to {
-    transform: translateY(-110vh) rotate(30deg);
-    opacity: 0;
-  }
-}
-
-/* LIGHT GARLAND */
-
-.garland {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 48px;
-  z-index: 30;
-  display: flex;
-  justify-content: space-around;
-  pointer-events: none;
-}
-
-.garland::before {
-  content: "";
-  position: absolute;
-  top: -20px;
-  width: 100%;
-  height: 40px;
-  border: 2px solid #9d8168;
-  border-color: #9d8168 transparent transparent;
-  border-radius: 50%;
-}
-
-.bulb {
-  position: relative;
-  margin-top: 15px;
-  width: 11px;
-  height: 16px;
-  border-radius: 50% 50% 45% 45%;
-  background: #e6b3be;
-  box-shadow: 0 0 12px #e6b3be;
-  animation: glow 1.5s infinite alternate;
-}
-
-.bulb:nth-child(3n) {
-  background: #e5c68d;
-  box-shadow: 0 0 13px #e5c68d;
-  animation-delay: .5s;
-}
-
-.bulb:nth-child(2n) {
-  background: #8da991;
-  box-shadow: 0 0 13px #8da991;
-  animation-delay: 1s;
-}
-
-@keyframes glow {
-  to { opacity: .45; transform: scale(.85); }
-}
-
-/* DECORATIVE SIDEBARS */
-
-.side-decoration {
-  position: fixed;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 28px;
-  color: var(--gold);
-  opacity: .65;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.side-decoration.left { left: 18px; }
-.side-decoration.right { right: 18px; }
-
-/* SCREENS */
-
-.screen {
-  display: none;
-  position: relative;
-  z-index: 2;
-  min-height: 100vh;
-  min-height: 100svh;
-  width: 100%;
-  padding: 95px 35px 60px;
-  align-items: center;
-  justify-content: center;
-  animation: screenEnter .8s ease;
-}
-
-.screen.active { display: flex; }
-
-@keyframes screenEnter {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* FRAME */
-
-.frame {
-  position: relative;
-  max-width: 720px;
-  width: 100%;
-  padding: 65px 35px;
-  text-align: center;
-  background: rgba(255,250,244,.83);
-  border: 1px solid var(--gold);
-  outline: 1px solid rgba(198,161,107,.45);
-  outline-offset: 9px;
-  box-shadow: 0 25px 80px rgba(95,50,65,.13);
-}
-
-.frame::before {
-  content: "";
-  position: absolute;
-  inset: 9px;
-  border: 1px solid rgba(198,161,107,.55);
-  pointer-events: none;
-}
-
-.frame::after {
-  content: "✧";
-  position: absolute;
-  top: 14px;
-  right: 22px;
-  color: var(--gold);
-  font-size: 25px;
-}
-
-.corner {
-  position: absolute;
-  color: var(--gold);
-  font-size: 28px;
-  z-index: 1;
-}
-
-.corner.one { top: 14px; left: 18px; }
-.corner.two { bottom: 14px; right: 18px; }
-.corner.three { bottom: 14px; left: 18px; }
-.corner.four { top: 14px; right: 18px; }
-
-.eyebrow {
-  color: var(--deep-pink);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 4px;
-  margin-bottom: 22px;
-}
-
-h1, h2 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 400;
-}
-
-h1 {
-  font-size: clamp(43px,7vw,75px);
-  line-height: 1.2;
-  color: var(--wine);
-}
-
-h1 span {
-  font-family: 'Great Vibes', cursive;
-  font-size: 1.35em;
-  color: var(--deep-pink);
-}
-
-.description {
-  max-width: 450px;
-  margin: 25px auto;
-  line-height: 2;
-  font-size: 14px;
-  color: #80636c;
-}
-
-.small-note {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #997b80;
-  margin-top: 30px;
-}
-
-.divider {
-  color: var(--gold);
-  margin: 28px auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 18px;
-}
-
-.divider::before, .divider::after {
-  content: "";
-  width: 65px;
-  height: 1px;
-  background: var(--gold);
-}
-
-/* WELCOME */
-
-.tree {
-  font-size: 72px;
-  margin: 15px;
-  filter: drop-shadow(0 10px 10px rgba(54,91,75,.13));
-  animation: treeFloat 3s ease-in-out infinite;
-}
-
-@keyframes treeFloat {
-  50% { transform: translateY(-10px); }
-}
-
-.christmas-label {
-  display: inline-block;
-  padding: 8px 17px;
-  background: var(--green);
-  color: white;
-  border-radius: 30px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  margin-bottom: 20px;
-}
-
-.primary {
-  padding: 16px 30px;
-  background: linear-gradient(135deg,#c87890,#94485f);
-  color: white;
-  border: 1px solid #e6b8c3;
-  border-radius: 3px;
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  box-shadow: 0 10px 25px rgba(120,59,80,.2);
-  transition: .3s;
-}
-
-.primary:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 15px 30px rgba(120,59,80,.3);
-}
-
-/* GIFT PAGE */
-
-.gift-frame {
-  max-width: 620px;
-}
-
-.gift-frame h2 {
-  font-size: 38px;
-  color: var(--wine);
-}
-
-.gift-box {
-  width: 170px;
-  height: 175px;
-  position: relative;
-  margin: 35px auto 20px;
-  border: none;
-  background: transparent;
-  transition: .5s;
-}
-
-.gift-box:hover { transform: scale(1.07); }
-
-.gift-body {
-  position: absolute;
-  bottom: 0;
-  left: 10px;
-  width: 150px;
-  height: 110px;
-  background: linear-gradient(135deg,#c8758e,#913e59);
-  border: 2px solid #e2aebc;
-  box-shadow: 0 15px 30px rgba(87,45,64,.2);
-}
-
-.gift-lid {
-  position: absolute;
-  top: 45px;
-  left: 0;
-  width: 170px;
-  height: 33px;
-  background: #df9bad;
-  border: 2px solid #f4c9d2;
-  z-index: 3;
-  transition: .8s;
-}
-
-.gift-ribbon-v {
-  position: absolute;
-  left: 62px;
-  width: 27px;
-  height: 100%;
-  background: #e8cc92;
-}
-
-.gift-ribbon-h {
-  position: absolute;
-  top: 42px;
-  width: 100%;
-  height: 23px;
-  background: #e8cc92;
-}
-
-.bow {
-  position: absolute;
-  top: -4px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 44px;
-  z-index: 5;
-  transition: .8s;
-}
-
-.gift-box.open .gift-lid {
-  transform: translate(-35px,-60px) rotate(-25deg);
-}
-
-.gift-box.open .bow {
-  transform: translate(30px,-80px) rotate(35deg);
-  opacity: 0;
-}
-
-.hint {
-  color: var(--deep-pink);
-  font-size: 12px;
-  letter-spacing: 1px;
-}
-
-.reveal {
-  display: none;
-  margin-top: 30px;
-  animation: screenEnter .7s ease;
-}
-
-.reveal.show { display: block; }
-
-.reveal h2 {
-  font-size: 27px;
-  color: var(--burgundy);
-  margin-bottom: 12px;
-}
-
-.reveal p {
-  font-size: 13px;
-  margin-bottom: 20px;
-}
-
-/* LETTER */
-
-.letter-wrapper {
-  max-width: 880px;
-  width: 100%;
-  text-align: center;
-}
-
-.letter-title {
-  color: var(--burgundy);
-  font-size: 10px;
-  letter-spacing: 4px;
-  margin-bottom: 22px;
-}
-
-.paper {
-  position: relative;
-  padding: clamp(28px,6vw,65px);
-  text-align: left;
-  background:
-    radial-gradient(circle at 100% 0,rgba(233,167,184,.13),transparent 35%),
-    var(--cream);
-  border: 2px solid #d8b985;
-  outline: 1px solid #d8b985;
-  outline-offset: 7px;
-  box-shadow: 0 25px 60px rgba(87,45,64,.13);
-}
-
-.paper::before {
-  content: "❀";
-  position: absolute;
-  top: 14px;
-  left: 20px;
-  font-size: 35px;
-  color: var(--pink);
-}
-
-.paper::after {
-  content: "✧";
-  position: absolute;
-  right: 20px;
-  bottom: 12px;
-  font-size: 30px;
-  color: var(--gold);
-}
-
-.paper-top {
-  text-align: center;
-  color: var(--gold);
-  font-size: 25px;
-  margin-bottom: 25px;
-}
-
-.letter-date {
-  text-align: right;
-  color: #a27e76;
-  font-size: 11px;
-  letter-spacing: 1px;
-  margin-bottom: 30px;
-}
-
-.paper h2 {
-  font-family: 'Great Vibes', cursive;
-  color: var(--deep-pink);
-  font-size: 42px;
-  margin-bottom: 25px;
-}
-
-.letter-text {
-  font-family: 'Playfair Display',serif;
-  color: #69535a;
-  font-size: 15px;
-  line-height: 2.1;
-}
-
-.letter-text p {
-  margin-bottom: 24px;
-  text-align: justify;
-}
-
-.letter-end {
-  text-align: center;
-  margin-top: 35px;
-  font-family: 'Playfair Display',serif;
-  font-style: italic;
-  color: var(--burgundy);
-}
-
-.signature {
-  font-family: 'Great Vibes',cursive;
-  font-size: 40px;
-  color: var(--deep-pink);
-  margin: 12px 0;
-}
-
-.end-heart {
-  font-size: 30px;
-  color: var(--deep-pink);
-  margin: 15px;
-}
-
-.tiny-note {
-  font-size: 11px;
-  color: #96777c;
-}
-
-.final-button { margin: 35px 0 10px; }
-
-/* FINAL PAGE */
-
-.final-frame {
-  max-width: 650px;
-}
-
-.final-heart {
-  font-size: 78px;
-  color: var(--deep-pink);
-  animation: heartbeat 1.8s infinite;
-}
-
-@keyframes heartbeat {
-  50% { transform: scale(1.16); }
-}
-
-.final-stars {
-  color: var(--gold);
-  letter-spacing: 12px;
-  margin-bottom: 25px;
-}
-
-.final-frame h2 {
-  color: var(--burgundy);
-  font-size: 28px;
-  margin-top: 25px;
-}
-
-.final-signature {
-  font-family: 'Great Vibes',cursive;
-  font-size: 35px;
-  color: var(--deep-pink);
-  margin-top: 15px;
-}
-
-.replay {
-  background: transparent;
-  border: 1px solid var(--deep-pink);
-  padding: 12px 25px;
-  color: var(--burgundy);
-  margin-top: 30px;
-  transition: .3s;
-}
-
-.replay:hover {
-  background: var(--light-pink);
-  transform: translateY(-3px);
-}
-
-/* RESPONSIVE */
-
-@media(max-width:600px) {
-  .screen { padding: 85px 20px 45px; }
-  .frame { padding: 55px 22px; }
-  .eyebrow { font-size: 8px; letter-spacing: 2px; }
-  .description { font-size: 13px; }
-  .paper { padding: 32px 23px; }
-  .letter-text { font-size: 13px; line-height: 2; }
-  .letter-text p { margin-bottom: 20px; }
-  .side-decoration { display: none; }
-  .garland .bulb { width: 8px; height: 12px; }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-  }
+  --red:#8f102b;
+  --dark:#570d24;
+  --cherry:#bd2446;
+  --pink:#f3a9bd;
+  --light:#ffdce6;
+  --rose:#e87998;
+  --cream:#fff0e7;
+  --gold:#e9c18b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ color:var(--cream);
+ font-family:'DM Sans',sans-serif;
+ background:
+   radial-gradient(circle at 10% 10%,#c83c5e 0,transparent 25%),
+   radial-gradient(circle at 90% 70%,#a51c3e 0,transparent 30%),
+   linear-gradient(135deg,#4d0b20,#8d1231 48%,#5c0c25);
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;inset:0;pointer-events:none;z-index:-1;
+ opacity:.15;
+ background-image:
+  linear-gradient(45deg,#f8b7c9 25%,transparent 25%),
+  linear-gradient(-45deg,#f8b7c9 25%,transparent 25%),
+  linear-gradient(45deg,transparent 75%,#f8b7c9 75%),
+  linear-gradient(-45deg,transparent 75%,#f8b7c9 75%);
+ background-size:38px 38px;
+ background-position:0 0,0 19px,19px -19px,-19px 0;
+}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.topbar{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:18px 5vw;border-bottom:1px solid #ffc4d044;
+ background:#4b091dcc;backdrop-filter:blur(12px);
+ position:sticky;top:0;z-index:20;
+}
+.brand{font-family:'Great Vibes';font-size:34px;color:#ffd5df}
+.brand span{color:var(--gold)}
+.nav{display:flex;gap:22px;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.nav a{text-decoration:none;opacity:.8}
+.nav a:hover{color:var(--pink)}
+.hero{
+ min-height:85vh;display:grid;grid-template-columns:1.05fr .95fr;
+ align-items:center;gap:5vw;padding:65px 8vw;
+ position:relative;
+}
+.hero-copy{max-width:650px}
+.eyebrow{
+ display:inline-block;padding:9px 18px;border:1px solid var(--pink);
+ border-radius:30px;color:#ffd5df;letter-spacing:3px;font-size:11px;
+ text-transform:uppercase;background:#ffffff12;
+}
+h1{
+ font-family:'Great Vibes';font-weight:400;
+ font-size:clamp(65px,9vw,125px);line-height:.95;
+ color:#ffd0dd;margin:25px 0 15px;
+ text-shadow:4px 5px 0 #4e0b21;
+}
+.hero-copy p{font-size:15px;line-height:1.9;color:#ffe2e9;max-width:470px}
+.primary{
+ border:0;border-radius:40px;padding:15px 28px;
+ color:#641029;background:linear-gradient(135deg,#ffdce6,#ee9db5);
+ font-weight:800;box-shadow:0 7px 0 #4d0a20;
+ transition:.2s;
+}
+.primary:hover{transform:translateY(-3px);box-shadow:0 10px 0 #4d0a20}
+.hero-art{
+ min-height:470px;display:grid;place-items:center;position:relative;
+}
+.frame{
+ width:min(420px,90%);padding:15px;background:#f9d4dc;
+ transform:rotate(3deg);box-shadow:15px 20px 0 #3f081c88;
+ position:relative;
+}
+.frame:before{
+ content:"";position:absolute;inset:7px;border:1px dashed #9b4055;pointer-events:none;
+}
+.frame-inner{
+ min-height:370px;background:
+  linear-gradient(#9e1836aa,#9e1836aa),
+  repeating-linear-gradient(45deg,#f5b6c6 0 12px,#fff0e8 12px 24px);
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ text-align:center;padding:30px;color:white;
+}
+.big-heart{font-size:85px;filter:drop-shadow(4px 5px 0 #72102b);animation:pulse 2s infinite}
+.frame-inner h2{font-family:'Great Vibes';font-size:48px;margin:10px}
+.frame-inner p{font-family:'Playfair Display';font-style:italic}
+.sticker{
+ position:absolute;font-size:50px;filter:drop-shadow(3px 4px 0 #4e0b21);
+}
+.s1{top:5%;left:3%;transform:rotate(-15deg)}
+.s2{bottom:6%;right:2%;transform:rotate(12deg)}
+.s3{top:12%;right:3%;font-size:32px}
+@keyframes pulse{50%{transform:scale(1.13)}}
+.section{padding:75px 7vw}
+.section-heading{text-align:center;margin-bottom:38px}
+.section-heading small{letter-spacing:4px;color:#ffc3d2;text-transform:uppercase}
+.section-heading h2{font:52px 'Great Vibes';color:#ffd2df;margin:8px}
+.section-heading p{color:#f7cbd5;font-size:13px}
+.scrap-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+ max-width:1200px;margin:auto;
+}
+.scrap{
+ min-height:260px;background:#f9dce2;color:#75132e;
+ padding:13px;box-shadow:8px 10px 0 #41091c88;
+ transform:rotate(var(--tilt,0deg));transition:.25s;
+}
+.scrap:hover{transform:rotate(0) translateY(-8px)}
+.scrap-inner{
+ height:100%;min-height:230px;padding:22px;
+ border:1px dashed #b95c73;
+ background:
+  repeating-linear-gradient(45deg,#f7d2d9 0 10px,#fff0e9 10px 20px);
+ display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+}
+.scrap .emoji{font-size:55px}
+.scrap h3{font:29px 'Great Vibes';margin:12px 0 5px}
+.scrap p{font-size:12px;line-height:1.7;margin:0}
+.scrap:nth-child(2){--tilt:2deg}
+.scrap:nth-child(3){--tilt:-2deg}
+.scrap:nth-child(4){--tilt:1deg}
+.scrap:nth-child(5){--tilt:-1deg}
+.scrap:nth-child(6){--tilt:2deg}
+.red-band{
+ background:linear-gradient(120deg,#570b23,#a51a3c,#650c29);
+ border-top:3px solid #e99bb0;border-bottom:3px solid #e99bb0;
+ padding:60px 7vw;text-align:center;
+ position:relative;overflow:hidden;
+}
+.red-band:before,.red-band:after{
+ content:"✿  ♡  ✧  ♡  ✿  ♡  ✧  ♡  ✿";
+ display:block;color:#f4a9bd;letter-spacing:15px;font-size:23px;opacity:.6;
+}
+.red-band h2{font:55px 'Great Vibes';color:#ffd4df;margin:20px}
+.red-band p{max-width:650px;margin:auto;line-height:1.8;color:#ffe4eb}
+.letter-section{padding:85px 7vw}
+.letter-wrap{
+ max-width:950px;margin:auto;background:#f8dfe2;color:#642039;
+ padding:16px;box-shadow:12px 15px 0 #3e081b99;transform:rotate(-.5deg);
+}
+.letter-paper{
+ padding:clamp(25px,5vw,65px);
+ border:2px solid #c77b8b;outline:1px dashed #c77b8b;outline-offset:-9px;
+ background:
+  radial-gradient(circle at top right,#f4bdca 0,transparent 30%),
+  #fff0e9;
+}
+.letter-paper .date{text-align:right;font-size:11px;letter-spacing:2px;color:#a04a62}
+.letter-paper h2{font:52px 'Great Vibes';text-align:center;color:#a11d40}
+.letter-paper p{font:15px/2 'Playfair Display',serif;color:#683346}
+.signature{font:38px 'Great Vibes';color:#a11d40;text-align:right;margin-top:25px}
+.final{
+ padding:90px 7vw;text-align:center;
+ background:linear-gradient(135deg,#a51b3c,#5a0b24);
+}
+.final h2{font:clamp(55px,8vw,90px) 'Great Vibes';color:#ffd2df;margin:0}
+.final p{color:#ffe5eb;line-height:1.8}
+.footer{padding:22px;text-align:center;background:#42091c;color:#e9aabd;font-size:11px;letter-spacing:2px}
+.floating{
+ position:fixed;top:-30px;z-index:30;pointer-events:none;
+ animation:fall linear forwards;
+}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+@media(max-width:760px){
+ .topbar{padding:14px 5vw}.nav{gap:10px;font-size:9px}
+ .hero{grid-template-columns:1fr;padding:55px 7vw;min-height:auto}
+ .hero-art{min-height:400px}
+ .scrap-grid{grid-template-columns:repeat(2,1fr);gap:13px}
+ .scrap{min-height:220px;padding:8px}
+ .scrap-inner{min-height:200px;padding:12px}
+ .scrap h3{font-size:24px}
+}
+@media(max-width:430px){
+ .nav a:nth-child(2){display:none}
+ .scrap-grid{grid-template-columns:1fr 1fr}
+ .section{padding:55px 5vw}
 }
 </style>
 </head>
 
 <body>
+<header class="topbar">
+ <div class="brand">Strawberry <span>♡</span></div>
+ <nav class="nav">
+  <a href="#home">Home</a>
+  <a href="#surprise">Surprise</a>
+  <a href="#letter">My Letter</a>
+ </nav>
+</header>
 
-<div class="ambient"></div>
-<div id="snow"></div>
-<div id="hearts"></div>
-
-<div class="garland">
-  <span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span>
-  <span class="bulb"></span><span class="bulb"></span>
-</div>
-
-<div class="side-decoration left">❋</div>
-<div class="side-decoration right">✧</div>
-
-<!-- WELCOME -->
-
-<section class="screen active" id="welcome">
+<main>
+<section class="hero" id="home">
+ <div class="hero-copy">
+  <span class="eyebrow">✧ A little Christmas surprise ✧</span>
+  <h1>For You,<br>My Riri</h1>
+  <p>
+   A little corner of the internet made with love, a little creativity,
+   and a whole lot of thought. This one's just for you.
+  </p>
+  <button class="primary" onclick="document.querySelector('#surprise').scrollIntoView({behavior:'smooth'})">
+   Open your surprise ♡
+  </button>
+ </div>
+ <div class="hero-art">
+  <span class="sticker s1">✿</span>
+  <span class="sticker s2">♡</span>
+  <span class="sticker s3">✧</span>
   <div class="frame">
-
-    <span class="corner one">❋</span>
-    <span class="corner two">❋</span>
-    <span class="corner three">✧</span>
-
-    <div class="christmas-label">✦ A SPECIAL CHRISTMAS EDITION ✦</div>
-
-    <div class="tree">🎄</div>
-
-    <p class="eyebrow">A LITTLE SOMETHING MADE WITH LOVE</p>
-
-    <h1>Merry Christmas,<br><span>Riri</span></h1>
-
-    <p class="description">
-      Under the soft Christmas lights and falling snow,
-      I prepared a little something just for you.
-      A gift filled with memories, appreciation,
-      and words straight from my heart.
-    </p>
-
-    <div class="divider">♡</div>
-
-    <p class="small-note">
-      MADE WITH LOVE · DECEMBER 25, 2026
-    </p>
-
-    <br><br>
-
-    <button class="primary" id="start">
-      UNWRAP YOUR SURPRISE ♡
-    </button>
-
-    <p class="small-note">A LITTLE PIECE OF MY HEART</p>
-
+   <div class="frame-inner">
+    <div class="big-heart">♥</div>
+    <h2>Merry Christmas</h2>
+    <p>To my favorite person in the world</p>
+    <div>✧ ⋆｡˚ ♡ ˚｡⋆ ✧</div>
+   </div>
   </div>
+ </div>
 </section>
 
+<section class="section" id="surprise">
+ <div class="section-heading">
+  <small>made with love, just for you</small>
+  <h2>Little Pieces of Us</h2>
+  <p>Every little detail has a little meaning. ♡</p>
+ </div>
 
-<!-- GIFT -->
-
-<section class="screen" id="gift">
-  <div class="frame gift-frame">
-
-    <p class="eyebrow">SOMETHING SPECIAL IS WAITING</p>
-
-    <h2>A present for you...</h2>
-
-    <p class="description">
-      I wrapped a little surprise just for you.
-      Go ahead, open it!
-    </p>
-
-    <button class="gift-box" id="giftButton" aria-label="Open gift">
-      <div class="gift-lid"></div>
-
-      <div class="gift-body">
-        <div class="gift-ribbon-v"></div>
-        <div class="gift-ribbon-h"></div>
-      </div>
-
-      <div class="bow">🎀</div>
-    </button>
-
-    <p class="hint" id="hint">TAP THE PRESENT TO OPEN ♡</p>
-
-    <div class="reveal" id="reveal">
-      <h2>A letter, especially for you. 💌</h2>
-      <p>Some words are too special to leave unsaid.</p>
-      <button class="primary" id="openLetter">
-        OPEN YOUR LETTER ♡
-      </button>
-    </div>
-
-  </div>
+ <div class="scrap-grid">
+  <article class="scrap"><div class="scrap-inner">
+   <div class="emoji">🎀</div><h3>A Little Surprise</h3>
+   <p>Something small, but made with a whole lot of love.</p>
+  </div></article>
+  <article class="scrap"><div class="scrap-inner">
+   <div class="emoji">💌</div><h3>Words for You</h3>
+   <p>Things I don't always know how to say out loud.</p>
+  </div></article>
+  <article class="scrap"><div class="scrap-inner">
+   <div class="emoji">🌷</div><h3>My Favorite Girl</h3>
+   <p>Thank you for making ordinary days feel special.</p>
+  </div></article>
+  <article class="scrap"><div class="scrap-inner">
+   <div class="emoji">📸</div><h3>Our Memories</h3>
+   <p>More moments, more laughter, and more memories to come.</p>
+  </div></article>
+  <article class="scrap"><div class="scrap-inner">
+   <div class="emoji">🧸</div><h3>Always Us</h3>
+   <p>Learning, growing, and finding our way together.</p>
+  </div></article>
+  <article class="scrap"><div class="scrap-inner">
+   <div class="emoji">❤️</div><h3>With Love</h3>
+   <p>A little reminder that you're appreciated every day.</p>
+  </div></article>
+ </div>
 </section>
 
-
-<!-- LETTER -->
-
-<section class="screen" id="letter">
-
-  <div class="letter-wrapper">
-
-    <p class="letter-title">✧ A CHRISTMAS LETTER FROM MY HEART ✧</p>
-
-    <article class="paper">
-
-      <div class="paper-top">❄ ✧ ❀ ✧ ❄</div>
-
-      <p class="letter-date">December 25, 2026</p>
-
-      <h2>To my dearest Riri,</h2>
-
-      <div class="letter-text">
-
-        <p>
-          Hi, Riri. Ahmm, yap, ayp! HAHAHA. This little something is especially for you. I actually made this while you were at school, and not gonna lie, I learned a few new things along the way. But more than learning something new, what made this special was knowing that I was creating something with you in mind. Every little detail, every bit of effort, and every line of code was made because I wanted to give you something that would remind you how important you are to me. It may just be a simple design, but the feelings behind it are anything but simple.
-        </p>
-
-        <p>
-          This Christmas, I hope you know how happy I am to have you in my life. I hope I've made you feel just as loved, appreciated, and special as you make me feel every day. Sometimes, I wish I could put everything I feel for you into words, but honestly, I don't think words would ever be enough to explain just how much you mean to me.
-        </p>
-
-        <p>
-          You know, we've been through so many things these past months. We've had our little arguments, misunderstandings, fights, and moments when things weren't exactly easy between us. We aren't perfect, and I know there are still so many things we need to learn about each other. But despite all those moments, here we are. Still choosing each other, still trying, still loving, and still finding reasons to stay. And I think that's one of the things I appreciate most about us. It's not that we never have difficult days, but that even on those days, we continue to find our way back to each other.
-        </p>
-
-        <p>
-          I want to thank you, Riri. For being there when I needed someone, for listening to me, for putting up with my silly moments, and for making even the simplest days feel a little more special. Thank you for your patience, your care, your love, and for all the little things you probably don't even realize I appreciate. You may not always notice it, but you make a difference in my life in ways I can't fully explain. I'm genuinely grateful that I get to experience all these things with you.
-        </p>
-
-        <p>
-          And if there's one thing I want you to remember, it's that you matter to me. Not just on Christmas, not just on the days when everything is going well, and not only when we're happy. You matter to me even on our difficult days. I want to keep learning how to love you better, understand you more, and become someone who makes you feel safe, valued, and appreciated.
-        </p>
-
-        <p>
-          I don't know exactly what the future has prepared for us, but I do know that I would love to share more of it with you. More Christmases, more celebrations, more random conversations, more laughter, more memories, and even more ordinary days that become special simply because I get to spend them with you.
-        </p>
-
-        <p>
-          I hope that when you look back at this little surprise, you'll remember that somewhere, while you were busy at school, someone was spending their time creating something just for you, simply because you were worth the effort. And that someone is me. :')
-        </p>
-
-        <p>
-          Merry Christmas again, my love! I hope this season gives you as much happiness as you've brought into my life. Thank you for being you, Riri. I'm so lucky to have you, and I hope we get to celebrate countless more beautiful moments together.
-        </p>
-
-      </div>
-
-      <div class="letter-end">
-
-        <p>I love you, so, so much.</p>
-
-        <p class="signature">Yours, always ♡</p>
-
-        <div class="end-heart">♡</div>
-
-        <p class="tiny-note">
-          More than this little project could ever express. &lt;333
-        </p>
-
-      </div>
-
-    </article>
-
-    <button class="primary final-button" id="finalButton">
-      ONE LAST LITTLE SURPRISE ♡
-    </button>
-
-  </div>
-
+<section class="red-band">
+ <h2>You're My Favorite Gift</h2>
+ <p>
+  Not everything needs to be wrapped in ribbons or placed under a tree.
+  Sometimes the best gifts are the people who make life brighter just by being in it.
+ </p>
 </section>
 
+<section class="letter-section" id="letter">
+ <div class="section-heading">
+  <small>open when you have a little time</small>
+  <h2>A Letter for Riri</h2>
+  <p>Some words from my heart to yours.</p>
+ </div>
 
-<!-- FINAL -->
+ <div class="letter-wrap">
+  <div class="letter-paper">
+   <div class="date">CHRISTMAS · WITH LOVE</div>
+   <h2>Dear, My Love</h2>
 
-<section class="screen" id="finale">
+   <p>Hi, Riri. Ahmm, yap, ayp! HAHAHA. This little something is especially for you. I actually made this while you were at school, and not gonna lie, I learned a few new things along the way. But more than learning something new, what made this special was knowing that I was creating something with you in mind. Every little detail, every bit of effort, and every line of code was made because I wanted to give you something that would remind you how important you are to me. It may just be a simple design, but the feelings behind it are anything but simple.</p>
 
-  <div class="frame final-frame">
+   <p>This Christmas, I hope you know how happy I am to have you in my life. I hope I've made you feel just as loved, appreciated, and special as you make me feel every day. Sometimes, I wish I could put everything I feel for you into words, but honestly, I don't think words would ever be enough to explain just how much you mean to me.</p>
 
-    <div class="final-stars">✧ · ❄ · ✧</div>
+   <p>You know, we've been through so many things these past months. We've had our little arguments, misunderstandings, fights, and moments when things weren't exactly easy between us. We aren't perfect, and I know there are still so many things we need to learn about each other. But despite all those moments, here we are. Still choosing each other, still trying, still loving, and still finding reasons to stay. And I think that's one of the things I appreciate most about us. It's not that we never have difficult days, but that even on those days, we continue to find our way back to each other.</p>
 
-    <div class="final-heart">♡</div>
+   <p>I want to thank you, Riri. For being there when I needed someone, for listening to me, for putting up with my silly moments, and for making even the simplest days feel a little more special. Thank you for your patience, your care, your love, and for all the little things you probably don't even realize I appreciate. You may not always notice it, but you make a difference in my life in ways I can't fully explain. I'm genuinely grateful that I get to experience all these things with you.</p>
 
-    <p class="eyebrow">MY FAVORITE CHRISTMAS GIFT</p>
+   <p>And if there's one thing I want you to remember, it's that you matter to me. Not just on Christmas, not just on the days when everything is going well, and not only when we're happy. You matter to me even on our difficult days. I want to keep learning how to love you better, understand you more, and become someone who makes you feel safe, valued, and appreciated.</p>
 
-    <h1>Thank you for<br><span>being you.</span></h1>
+   <p>I don't know exactly what the future has prepared for us, but I do know that I would love to share more of it with you. More Christmases, more celebrations, more random conversations, more laughter, more memories, and even more ordinary days that become special simply because I get to spend them with you.</p>
 
-    <p class="description">
-      If I could wish for one more thing this Christmas,
-      it would be to make many more beautiful memories
-      with you. Through every season, every little moment,
-      and every new chapter.
-    </p>
+   <p>I hope that when you look back at this little surprise, you'll remember that somewhere, while you were busy at school, someone was spending their time creating something just for you, simply because you were worth the effort. And that someone is me. :')</p>
 
-    <div class="divider">❄ ♡ ❄</div>
+   <p>Merry Christmas again, my love! I hope this season gives you as much happiness as you've brought into my life. Thank you for being you, Riri. I'm so lucky to have you, and I hope we get to celebrate countless more beautiful moments together.</p>
 
-    <h2>Merry Christmas, Riri!</h2>
+   <p>I love you, so, so much. More than this little project could ever express. &lt;333</p>
 
-    <p class="final-signature">With all my love, always.</p>
-
-    <button class="replay" id="replay">
-      ↻ READ IT AGAIN
-    </button>
-
-    <p class="small-note">
-      A LITTLE PIECE OF MY HEART, MADE FOR YOU.
-    </p>
-
+   <div class="signature">Yours, always ♡</div>
   </div>
-
+ </div>
 </section>
 
+<section class="final">
+ <div style="font-size:48px">🎄 💗 🎀</div>
+ <h2>Merry Christmas, Riri!</h2>
+ <p>Thank you for being one of the loveliest parts of my life.</p>
+ <button class="primary" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  Back to the beginning ♡
+ </button>
+</section>
+</main>
+
+<footer class="footer">
+ MADE WITH LOVE · JUST FOR RIRI · CHRISTMAS ♡
+</footer>
 
 <script>
-
-/* PAGE NAVIGATION */
-
-const screens = document.querySelectorAll(".screen");
-
-function showScreen(id) {
-  screens.forEach(s => s.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  window.scrollTo({top:0,behavior:"smooth"});
+const symbols=["♡","♥","✿","❀","✧"];
+function makeFalling(){
+ const item=document.createElement("span");
+ item.className="floating";
+ item.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+ item.style.left=Math.random()*100+"vw";
+ item.style.fontSize=(12+Math.random()*20)+"px";
+ item.style.color=Math.random()>.5?"#ffc4d4":"#f1c98d";
+ item.style.animationDuration=(5+Math.random()*6)+"s";
+ document.body.appendChild(item);
+ setTimeout(()=>item.remove(),11000);
 }
-
-document.getElementById("start").onclick = () => {
-  showScreen("gift");
-};
-
-
-/* GIFT */
-
-let opened = false;
-
-const giftButton = document.getElementById("giftButton");
-const hint = document.getElementById("hint");
-const reveal = document.getElementById("reveal");
-
-giftButton.onclick = () => {
-  if(opened) return;
-
-  opened = true;
-  giftButton.classList.add("open");
-
-  hint.textContent = "A little something from my heart...";
-
-  setTimeout(() => {
-    reveal.classList.add("show");
-    hint.style.display = "none";
-    burst();
-  },700);
-};
-
-
-/* LETTER */
-
-document.getElementById("openLetter").onclick = () => {
-  showScreen("letter");
-};
-
-
-/* FINAL */
-
-document.getElementById("finalButton").onclick = () => {
-  showScreen("finale");
-  burst();
-};
-
-
-/* REPLAY */
-
-document.getElementById("replay").onclick = () => {
-  opened = false;
-  giftButton.classList.remove("open");
-  reveal.classList.remove("show");
-  hint.style.display = "block";
-  hint.textContent = "TAP THE PRESENT TO OPEN ♡";
-  showScreen("welcome");
-};
-
-
-/* SNOW */
-
-const snowContainer = document.getElementById("snow");
-
-function createSnow() {
-  const s = document.createElement("span");
-
-  s.className = "snowflake";
-  s.textContent = Math.random() > .5 ? "❄" : "✧";
-  s.style.left = Math.random()*100+"vw";
-  s.style.fontSize = (Math.random()*12+7)+"px";
-  s.style.opacity = Math.random()*.7+.2;
-  s.style.animationDuration = (Math.random()*7+7)+"s";
-
-  snowContainer.appendChild(s);
-
-  setTimeout(() => s.remove(),15000);
-}
-
-setInterval(createSnow,180);
-
-
-/* FLOATING HEARTS */
-
-const heartContainer = document.getElementById("hearts");
-
-function createHeart() {
-  const h = document.createElement("span");
-
-  h.className = "heart";
-  h.textContent = Math.random() > .5 ? "♡" : "♥";
-  h.style.left = Math.random()*100+"vw";
-  h.style.fontSize = (Math.random()*16+12)+"px";
-  h.style.opacity = Math.random()*.5+.3;
-  h.style.animationDuration = (Math.random()*5+5)+"s";
-
-  heartContainer.appendChild(h);
-
-  setTimeout(() => h.remove(),11000);
-}
-
-setInterval(createHeart,1200);
-
-
-/* HEART BURST */
-
-function burst() {
-  for(let i=0;i<22;i++) {
-    setTimeout(() => {
-      const h = document.createElement("span");
-
-      h.className = "heart";
-      h.textContent = "♥";
-      h.style.left = (30+Math.random()*40)+"vw";
-      h.style.bottom = "20%";
-      h.style.fontSize = (Math.random()*18+12)+"px";
-      h.style.animationDuration = "4s";
-
-      heartContainer.appendChild(h);
-
-      setTimeout(() => h.remove(),5000);
-    },i*80);
-  }
-}
-
-console.log("A Christmas gift for Riri ♡");
-
+setInterval(makeFalling,450);
 </script>
-
 </body>
 </html>
