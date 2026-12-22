@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root{
+:root {
  --wine:#570b20;
  --red:#a71939;
  --cherry:#c52b4d;
@@ -19,48 +19,39 @@
  --gold:#e6c18b;
 }
 
-*{box-sizing:border-box}
+* {box-sizing:border-box}
 
-html{scroll-behavior:smooth}
+html {scroll-behavior:smooth}
 
-body{
+body {
  margin:0;
- background:#690d29;
  color:var(--cream);
  font-family:'DM Sans',sans-serif;
+ background:
+  repeating-linear-gradient(45deg,#83112e 0 15px,#a71c3b 15px 30px);
  overflow-x:hidden;
 }
 
-/* BACKGROUND */
-body:before{
+body:after {
  content:"";
  position:fixed;
  inset:0;
- z-index:-2;
- background:
- repeating-linear-gradient(45deg,
- #83112e 0px,#83112e 15px,
- #a71c3b 15px,#a71c3b 30px);
-}
-
-body:after{
- content:"";
- position:fixed;
- inset:0;
- z-index:-1;
- background:radial-gradient(circle,#e94d70 1px,transparent 2px);
- background-size:28px 28px;
- opacity:.13;
+ z-index:0;
  pointer-events:none;
+ background-image:radial-gradient(#ffc5d5 1px,transparent 1px);
+ background-size:30px 30px;
+ opacity:.12;
 }
 
-button{font:inherit;cursor:pointer}
+header,main,footer,.garland {
+ position:relative;
+ z-index:1;
+}
 
-a{color:inherit;text-decoration:none}
+button {font:inherit;cursor:pointer}
 
-/* TOP HEADER */
-header{
- background:#4b091dcc;
+header {
+ background:#4b091deF;
  border-bottom:3px solid #e9a0b4;
  padding:15px 5%;
  display:flex;
@@ -72,26 +63,30 @@ header{
  backdrop-filter:blur(12px);
 }
 
-.logo{
- font:36px 'Great Vibes';
+.logo {
+ font:38px 'Great Vibes';
  color:#ffd5df;
 }
 
-.logo span{color:var(--gold)}
+.logo span {color:var(--gold)}
 
-nav{
+nav {
  display:flex;
- gap:25px;
+ gap:23px;
  font-size:11px;
  letter-spacing:2px;
  text-transform:uppercase;
 }
 
-nav a:hover{color:#ffb8cb}
+nav a {
+ color:#ffe4eb;
+ text-decoration:none;
+}
 
-/* GARLAND */
-.garland{
- height:32px;
+nav a:hover {color:#ffb8cb}
+
+.garland {
+ height:30px;
  display:flex;
  justify-content:space-around;
  align-items:center;
@@ -99,77 +94,40 @@ nav a:hover{color:#ffb8cb}
  border-bottom:2px dashed #e8a0b4;
 }
 
-.bulb{
- width:11px;
- height:15px;
+.bulb {
+ width:10px;
+ height:14px;
  border-radius:50%;
  background:#ffd4a0;
  box-shadow:0 0 14px #ffd4a0;
  animation:glow 1.5s infinite alternate;
 }
 
-.bulb:nth-child(2n){background:#f6a7c0;box-shadow:0 0 14px #f6a7c0}
-.bulb:nth-child(3n){background:#d6dfaa;box-shadow:0 0 14px #d6dfaa}
-
-@keyframes glow{to{opacity:.45;transform:scale(.8)}}
-
-/* COMMON */
-.section{
- padding:75px 6%;
+.bulb:nth-child(2n) {
+ background:#f6a7c0;
+ box-shadow:0 0 14px #f6a7c0;
 }
 
-.heading{
- text-align:center;
- margin-bottom:35px;
-}
-
-.heading small{
- letter-spacing:4px;
- color:#ffc3d2;
- text-transform:uppercase;
- font-size:10px;
-}
-
-.heading h2{
- font:clamp(42px,5vw,65px) 'Great Vibes';
- color:#ffd0dd;
- margin:8px 0;
-}
-
-.heading p{
- font-size:13px;
- color:#f6c8d4;
+@keyframes glow {
+ to {opacity:.45;transform:scale(.8)}
 }
 
 /* HERO */
-.hero{
- min-height:680px;
+
+.hero {
+ min-height:650px;
  display:grid;
  grid-template-columns:1fr 1fr;
  align-items:center;
  gap:5%;
  padding:65px 8%;
- background:
- linear-gradient(90deg,#6d0c28ed,#9b1737d9),
- repeating-linear-gradient(45deg,#9e1a3a 0 20px,#8c1230 20px 40px);
+ background:linear-gradient(90deg,#6d0c28ed,#9b1737d9);
  position:relative;
- overflow:hidden;
 }
 
-.hero:after{
- content:"✿  ♡  ✧  ✿  ♡  ✧  ✿";
- position:absolute;
- bottom:15px;
- width:100%;
- text-align:center;
- color:#ffc0d0;
- letter-spacing:20px;
- opacity:.6;
-}
+.hero-copy {position:relative;z-index:2}
 
-.hero-copy{position:relative;z-index:2}
-
-.hero-tag{
+.hero-tag {
  display:inline-block;
  border:1px solid #ffc0d0;
  padding:10px 19px;
@@ -179,25 +137,23 @@ nav a:hover{color:#ffb8cb}
  letter-spacing:3px;
 }
 
-.hero h1{
- font:clamp(75px,10vw,135px)/.9 'Great Vibes';
+.hero h1 {
+ font:clamp(70px,9vw,125px)/.95 'Great Vibes';
  color:#ffd0dd;
  margin:35px 0 20px;
  text-shadow:5px 6px 0 #4d071c;
 }
 
-.hero h1 span{
- color:#f5aabd;
-}
+.hero h1 span {color:#f5aabd}
 
-.hero-copy p{
+.hero-copy p {
  max-width:470px;
  line-height:2;
  color:#ffe2e9;
  font-size:14px;
 }
 
-.button{
+.button {
  background:#ffd4df;
  color:#76112d;
  border:2px solid #fff0e5;
@@ -208,21 +164,20 @@ nav a:hover{color:#ffb8cb}
  transition:.2s;
 }
 
-.button:hover{
+.button:hover {
  transform:translate(-2px,-3px);
  box-shadow:8px 8px 0 #4d071c;
 }
 
-/* HERO SCRAPBOOK CARD */
-.hero-display{
+.hero-display {
  display:flex;
  justify-content:center;
  align-items:center;
  position:relative;
- min-height:470px;
+ min-height:450px;
 }
 
-.main-card{
+.main-card {
  width:min(440px,90%);
  padding:17px;
  background:#f8d4dc;
@@ -230,11 +185,10 @@ nav a:hover{color:#ffb8cb}
  box-shadow:15px 18px 0 #3c061b99;
 }
 
-.main-card-inner{
+.main-card-inner {
  border:2px dashed #b55c72;
- background:
- repeating-linear-gradient(45deg,#fff0e9 0 15px,#f5d2d9 15px 30px);
- min-height:380px;
+ background:repeating-linear-gradient(45deg,#fff0e9 0 15px,#f5d2d9 15px 30px);
+ min-height:370px;
  display:flex;
  flex-direction:column;
  justify-content:center;
@@ -244,90 +198,112 @@ nav a:hover{color:#ffb8cb}
  color:#8d1736;
 }
 
-.main-card-inner .tree{font-size:65px}
-.main-card-inner h2{
+.main-card-inner .tree {font-size:65px}
+
+.main-card-inner h2 {
  font:56px 'Great Vibes';
  margin:10px;
 }
-.main-card-inner p{
+
+.main-card-inner p {
  font:italic 15px 'Playfair Display';
 }
 
-.sticker{
+.sticker {
  position:absolute;
  font-size:55px;
  z-index:3;
  filter:drop-shadow(3px 4px 0 #4c0b21);
 }
 
-.sticker.one{top:5%;left:3%;transform:rotate(-15deg)}
-.sticker.two{bottom:6%;right:0;transform:rotate(15deg)}
-.sticker.three{top:10%;right:5%;font-size:35px}
+.sticker.one {top:5%;left:3%;transform:rotate(-15deg)}
+.sticker.two {bottom:6%;right:0;transform:rotate(15deg)}
+.sticker.three {top:10%;right:5%;font-size:35px}
 
-/* SCRAPBOOK STRIP */
-.scrapbook{
+/* SIX PHOTO SURPRISE */
+
+.scrapbook {
  background:#790f2c;
  border-top:5px double #f4a9bd;
  border-bottom:5px double #f4a9bd;
+ padding:75px 6%;
 }
 
-.scrap-grid{
+.heading {
+ text-align:center;
+ margin-bottom:40px;
+}
+
+.heading small {
+ letter-spacing:4px;
+ color:#ffc3d2;
+ text-transform:uppercase;
+ font-size:10px;
+}
+
+.heading h2 {
+ font:clamp(42px,5vw,65px) 'Great Vibes';
+ color:#ffd0dd;
+ margin:8px 0;
+}
+
+.heading p {
+ font-size:13px;
+ color:#f6c8d4;
+}
+
+.photo-grid {
  max-width:1250px;
  margin:auto;
  display:grid;
- grid-template-columns:repeat(3,1fr);
+ grid-template-columns:repeat(3,minmax(0,1fr));
  gap:25px;
 }
 
-.paper{
+.photo-card {
  background:#f8dce0;
- color:#78152f;
  padding:12px;
+ color:#78152f;
  box-shadow:8px 10px 0 #3e071b99;
  transition:.3s;
 }
 
-.paper:hover{transform:translateY(-8px) rotate(0deg)!important}
+.photo-card:nth-child(odd) {transform:rotate(-2deg)}
+.photo-card:nth-child(even) {transform:rotate(2deg)}
 
-.paper:nth-child(odd){transform:rotate(-2deg)}
-.paper:nth-child(even){transform:rotate(2deg)}
+.photo-card:hover {
+ transform:translateY(-8px) rotate(0deg);
+}
 
-.paper-inner{
- min-height:250px;
- border:1px dashed #b75c73;
- background:
- repeating-linear-gradient(45deg,#f7d4db 0 12px,#fff0e9 12px 24px);
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
+.photo-card img {
+ width:100%;
+ height:250px;
+ display:block;
+ object-fit:cover;
+ border:2px solid #b75c73;
+}
+
+.photo-caption {
  text-align:center;
- padding:20px;
+ padding:12px 5px 5px;
+ font:28px 'Great Vibes';
 }
 
-.paper .symbol{font-size:55px}
-
-.paper h3{
- font:34px 'Great Vibes';
- margin:10px 0;
-}
-
-.paper p{
- font-size:12px;
- line-height:1.8;
- margin:0;
+.photo-number {
+ text-align:center;
+ font-size:10px;
+ letter-spacing:3px;
+ color:#a34b64;
 }
 
 /* CHECKERBOARD */
-.checker-section{
- background:
- repeating-linear-gradient(90deg,#f5aabb 0 25px,#fff0e7 25px 50px),
- repeating-linear-gradient(0deg,#f5aabb 0 25px,#fff0e7 25px 50px);
- background-blend-mode:multiply;
+
+.checker-section {
+ background:repeating-conic-gradient(#f5aabb 0% 25%,#fff0e7 0% 50%) 0 0/40px 40px;
  padding:18px;
 }
 
-.checker-inner{
+.checker-inner {
  background:#810f2c;
  padding:65px 7%;
  text-align:center;
@@ -336,25 +312,27 @@ nav a:hover{color:#ffb8cb}
  outline-offset:-12px;
 }
 
-.checker-inner h2{
+.checker-inner h2 {
  font:65px 'Great Vibes';
  color:#ffd3de;
  margin:0 0 15px;
 }
 
-.checker-inner p{
+.checker-inner p {
  max-width:650px;
  margin:auto;
  line-height:2;
  color:#ffe4eb;
 }
 
-/* MEMORY PHOTO AREA */
-.memories{
+/* MEMORY WALL */
+
+.memories {
  background:#5b0b22;
+ padding:75px 6%;
 }
 
-.memory-layout{
+.memory-layout {
  max-width:1050px;
  margin:auto;
  display:grid;
@@ -363,14 +341,14 @@ nav a:hover{color:#ffb8cb}
  align-items:center;
 }
 
-.photo-board{
+.photo-board {
  background:#f6d7dc;
  padding:15px;
  box-shadow:10px 12px 0 #310516;
  transform:rotate(-1deg);
 }
 
-.photo-board-inner{
+.photo-board-inner {
  background:#f0b6c4;
  padding:15px;
  display:grid;
@@ -378,29 +356,21 @@ nav a:hover{color:#ffb8cb}
  gap:12px;
 }
 
-.photo-placeholder{
- min-height:180px;
- background:
- linear-gradient(#83122e66,#83122e66),
- repeating-linear-gradient(45deg,#f8d6de 0 10px,#e98ca5 10px 20px);
+.memory-photo {
+ width:100%;
+ height:180px;
+ object-fit:cover;
  border:5px solid #fff0e7;
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
- font-size:40px;
 }
 
-.photo-placeholder span{
- font:italic 12px 'Playfair Display';
- color:white;
+.memory-photo.wide {
+ grid-column:span 2;
+ height:160px;
 }
 
-.photo-placeholder.wide{grid-column:span 2;min-height:130px}
-
-.memory-note{
+.memory-note {
  background:#f8dce0;
- padding:30px;
+ padding:35px;
  color:#71132d;
  border:8px solid #eaa0b3;
  outline:2px dashed #fff0e7;
@@ -408,24 +378,23 @@ nav a:hover{color:#ffb8cb}
  transform:rotate(2deg);
 }
 
-.memory-note h3{
+.memory-note h3 {
  font:42px 'Great Vibes';
  margin:0 0 12px;
 }
 
-.memory-note p{
+.memory-note p {
  font:14px/1.9 'Playfair Display';
 }
 
 /* LETTER */
-.letter-section{
- background:
- linear-gradient(#72102bdf,#72102bdf),
- repeating-linear-gradient(45deg,#a41a3b 0 20px,#80112f 20px 40px);
+
+.letter-section {
+ background:linear-gradient(#72102bdf,#72102bdf);
  padding:85px 7%;
 }
 
-.envelope{
+.envelope {
  max-width:950px;
  margin:auto;
  background:#f7d4db;
@@ -433,59 +402,62 @@ nav a:hover{color:#ffb8cb}
  box-shadow:12px 15px 0 #39061a;
 }
 
-.letter{
+.letter {
  background:#fff0e7;
  color:#65253a;
  border:2px dashed #bd7185;
  padding:clamp(25px,5vw,65px);
 }
 
-.letter .date{
+.letter .date {
  text-align:right;
  font-size:10px;
  letter-spacing:3px;
  color:#a04c65;
 }
 
-.letter h2{
+.letter h2 {
  text-align:center;
  font:58px 'Great Vibes';
  color:#a31c40;
  margin:15px 0 35px;
 }
 
-.letter p{
+.letter p {
  font:15px/2 'Playfair Display',serif;
  margin:0 0 20px;
 }
 
-.signature{
+.signature {
  text-align:right;
  font:42px 'Great Vibes';
  color:#a31c40;
  margin-top:30px;
 }
 
-/* FINAL */
-.final{
+/* ENDING */
+
+.final {
  text-align:center;
  padding:100px 20px;
- background:
- radial-gradient(circle at center,#b52247,#650c27 70%);
+ background:radial-gradient(circle at center,#b52247,#650c27 70%);
  border-top:5px double #f4a9bd;
 }
 
-.final .icons{font-size:55px}
+.final .icons {font-size:55px}
 
-.final h2{
+.final h2 {
  font:clamp(55px,8vw,95px) 'Great Vibes';
  color:#ffd1de;
  margin:15px 0;
 }
 
-.final p{color:#ffe3eb;line-height:2}
+.final p {
+ color:#ffe3eb;
+ line-height:2;
+}
 
-footer{
+footer {
  text-align:center;
  padding:25px;
  background:#3e0719;
@@ -494,42 +466,66 @@ footer{
  letter-spacing:3px;
 }
 
-/* FALLING DECOR */
-.fall{
+/* SNOW */
+
+#snow {
  position:fixed;
- top:-30px;
- z-index:30;
+ inset:0;
+ overflow:hidden;
  pointer-events:none;
- animation:fall linear forwards;
+ z-index:15;
 }
 
-@keyframes fall{
- to{transform:translateY(110vh) rotate(360deg);opacity:0}
+.snowflake {
+ position:absolute;
+ top:-20px;
+ color:#fff7fb;
+ text-shadow:0 0 7px #fff;
+ animation:snowfall linear forwards;
+ opacity:.85;
 }
 
-@media(max-width:760px){
- header{padding:12px 5%}
- nav{gap:12px;font-size:9px}
- .hero{grid-template-columns:1fr;padding:60px 7%}
- .hero-display{min-height:420px}
- .scrap-grid{grid-template-columns:repeat(2,1fr);gap:14px}
- .paper-inner{min-height:210px;padding:12px}
- .memory-layout{grid-template-columns:1fr}
+@keyframes snowfall {
+ 0% {
+  transform:translate3d(0,-20px,0) rotate(0deg);
+  opacity:0;
+ }
+ 10% {opacity:.9}
+ 100% {
+  transform:translate3d(var(--drift),110vh,0) rotate(360deg);
+  opacity:.2;
+ }
 }
 
-@media(max-width:430px){
- nav a:nth-child(2){display:none}
- .scrap-grid{grid-template-columns:1fr}
- .paper-inner{min-height:190px}
- .checker-inner h2{font-size:45px}
+@media(max-width:760px) {
+ header {padding:12px 5%}
+ nav {gap:12px;font-size:9px}
+ .hero {
+  grid-template-columns:1fr;
+  padding:55px 7%;
+ }
+ .hero-display {min-height:420px}
+ .photo-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .photo-card img {height:190px}
+ .memory-layout {grid-template-columns:1fr}
+}
+
+@media(max-width:430px) {
+ nav a:nth-child(3) {display:none}
+ .photo-grid {grid-template-columns:1fr 1fr}
+ .photo-card img {height:145px}
+ .photo-caption {font-size:23px}
+ .checker-inner h2 {font-size:45px}
 }
 </style>
 </head>
 
 <body>
 
+<div id="snow"></div>
+
 <header>
- <div class="logo">Strawberry <span>♡</span></div>
+ <div class="logo">For Riri <span>♡</span></div>
  <nav>
   <a href="#home">Home</a>
   <a href="#surprise">Surprise</a>
@@ -546,6 +542,8 @@ footer{
  <i class="bulb"></i><i class="bulb"></i>
  <i class="bulb"></i><i class="bulb"></i>
 </div>
+
+<main>
 
 <section class="hero" id="home">
 
@@ -582,62 +580,51 @@ footer{
 
 </section>
 
-<section class="section scrapbook" id="surprise">
+<!-- EXACTLY SIX PHOTO CARDS -->
+<section class="scrapbook" id="surprise">
 
  <div class="heading">
   <small>♡ a collection of little things ♡</small>
   <h2>Our Little Scrapbook</h2>
-  <p>Six little pages, one very special person.</p>
+  <p>Six pictures, countless memories.</p>
  </div>
 
- <div class="scrap-grid">
+ <div class="photo-grid">
 
-  <article class="paper">
-   <div class="paper-inner">
-    <div class="symbol">💌</div>
-    <h3>Dear My Love</h3>
-    <p>A letter filled with things I want you to know.</p>
-   </div>
+  <article class="photo-card">
+   <img src="images/photo1.jpg" alt="Memory one">
+   <div class="photo-caption">A little moment ♡</div>
+   <div class="photo-number">MEMORY 01</div>
   </article>
 
-  <article class="paper">
-   <div class="paper-inner">
-    <div class="symbol">🌷</div>
-    <h3>Flowers for You</h3>
-    <p>Because you deserve all the little beautiful things.</p>
-   </div>
+  <article class="photo-card">
+   <img src="images/photo2.jpg" alt="Memory two">
+   <div class="photo-caption">My favorite view</div>
+   <div class="photo-number">MEMORY 02</div>
   </article>
 
-  <article class="paper">
-   <div class="paper-inner">
-    <div class="symbol">📷</div>
-    <h3>Our Memories</h3>
-    <p>Little moments that I hope we never forget.</p>
-   </div>
+  <article class="photo-card">
+   <img src="images/photo3.jpg" alt="Memory three">
+   <div class="photo-caption">Just us 🎀</div>
+   <div class="photo-number">MEMORY 03</div>
   </article>
 
-  <article class="paper">
-   <div class="paper-inner">
-    <div class="symbol">🎀</div>
-    <h3>A Tiny Surprise</h3>
-    <p>Wrapped in ribbons and made with love.</p>
-   </div>
+  <article class="photo-card">
+   <img src="images/photo4.jpg" alt="Memory four">
+   <div class="photo-caption">Sweet memories</div>
+   <div class="photo-number">MEMORY 04</div>
   </article>
 
-  <article class="paper">
-   <div class="paper-inner">
-    <div class="symbol">🧸</div>
-    <h3>Always Us</h3>
-    <p>Still learning, growing, and making memories.</p>
-   </div>
+  <article class="photo-card">
+   <img src="images/photo5.jpg" alt="Memory five">
+   <div class="photo-caption">Little happiness</div>
+   <div class="photo-number">MEMORY 05</div>
   </article>
 
-  <article class="paper">
-   <div class="paper-inner">
-    <div class="symbol">❤️</div>
-    <h3>My Favorite</h3>
-    <p>A little reminder of how much you mean to me.</p>
-   </div>
+  <article class="photo-card">
+   <img src="images/photo6.jpg" alt="Memory six">
+   <div class="photo-caption">Forever a favorite</div>
+   <div class="photo-number">MEMORY 06</div>
   </article>
 
  </div>
@@ -655,23 +642,21 @@ footer{
  </div>
 </section>
 
-<section class="section memories" id="memories">
+<section class="memories" id="memories">
 
  <div class="heading">
   <small>little moments, endless memories</small>
   <h2>Our Memory Wall</h2>
-  <p>Replace these spaces with your favorite pictures together!</p>
+  <p>A few more moments worth keeping close. ♡</p>
  </div>
 
  <div class="memory-layout">
 
   <div class="photo-board">
    <div class="photo-board-inner">
-    <div class="photo-placeholder">♡</div>
-    <div class="photo-placeholder">🌷</div>
-    <div class="photo-placeholder wide">
-     <span>YOUR FAVORITE MEMORIES ♡</span>
-    </div>
+    <img class="memory-photo" src="images/photo1.jpg" alt="Memory wall photo one">
+    <img class="memory-photo" src="images/photo2.jpg" alt="Memory wall photo two">
+    <img class="memory-photo wide" src="images/photo3.jpg" alt="Memory wall photo three">
    </div>
   </div>
 
@@ -702,7 +687,7 @@ footer{
 
    <div class="date">DECEMBER · WITH LOVE</div>
 
-   <h2>Dear, My Love</h2>
+   <h2>My little cutie</h2>
 
    <p>Hi, Riri. Ahmm, yap, ayp! HAHAHA. This little something is especially for you. I actually made this while you were at school, and not gonna lie, I learned a few new things along the way. But more than learning something new, what made this special was knowing that I was creating something with you in mind. Every little detail, every bit of effort, and every line of code was made because I wanted to give you something that would remind you how important you are to me. It may just be a simple design, but the feelings behind it are anything but simple.</p>
 
@@ -740,29 +725,45 @@ footer{
  </button>
 </section>
 
+</main>
+
 <footer>
  MADE WITH LOVE · FOR RIRI · CHRISTMAS ♡
 </footer>
 
 <script>
-const decorations=["♡","♥","✿","❀","✧","🎀"];
+/* CONTINUOUS FALLING SNOW */
 
-function createFalling(){
- const item=document.createElement("span");
- item.className="fall";
- item.textContent=decorations[
-  Math.floor(Math.random()*decorations.length)
- ];
- item.style.left=Math.random()*100+"vw";
- item.style.fontSize=(13+Math.random()*20)+"px";
- item.style.color=Math.random()>.5?"#ffd0dd":"#e9c18b";
- item.style.animationDuration=(5+Math.random()*6)+"s";
- document.body.appendChild(item);
+const snowContainer = document.getElementById("snow");
 
- setTimeout(()=>item.remove(),11000);
+function createSnow() {
+ const snowflake = document.createElement("span");
+
+ snowflake.className = "snowflake";
+ snowflake.textContent = Math.random() > 0.5 ? "❄" : "✧";
+
+ const size = 9 + Math.random() * 17;
+ const duration = 6 + Math.random() * 9;
+ const drift = (Math.random() * 100 - 50) + "px";
+
+ snowflake.style.left = Math.random() * 100 + "vw";
+ snowflake.style.fontSize = size + "px";
+ snowflake.style.animationDuration = duration + "s";
+ snowflake.style.setProperty("--drift", drift);
+ snowflake.style.opacity = 0.4 + Math.random() * 0.6;
+
+ snowContainer.appendChild(snowflake);
+
+ setTimeout(() => {
+  snowflake.remove();
+ }, duration * 1000);
 }
 
-setInterval(createFalling,500);
+setInterval(createSnow, 180);
+
+for(let i = 0; i < 35; i++) {
+ setTimeout(createSnow, i * 100);
+}
 </script>
 
 </body>
