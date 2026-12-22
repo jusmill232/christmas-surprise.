@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -296,35 +296,6 @@ nav a:hover {color:#ffb8cb}
  color:#a34b64;
 }
 
-/* CHECKERBOARD */
-
-.checker-section {
- background:repeating-conic-gradient(#f5aabb 0% 25%,#fff0e7 0% 50%) 0 0/40px 40px;
- padding:18px;
-}
-
-.checker-inner {
- background:#810f2c;
- padding:65px 7%;
- text-align:center;
- border:5px solid #f6c2ce;
- outline:2px dashed #fff0e7;
- outline-offset:-12px;
-}
-
-.checker-inner h2 {
- font:65px 'Great Vibes';
- color:#ffd3de;
- margin:0 0 15px;
-}
-
-.checker-inner p {
- max-width:650px;
- margin:auto;
- line-height:2;
- color:#ffe4eb;
-}
-
 /* MEMORY WALL */
 
 .memories {
@@ -515,7 +486,6 @@ footer {
  .photo-grid {grid-template-columns:1fr 1fr}
  .photo-card img {height:145px}
  .photo-caption {font-size:23px}
- .checker-inner h2 {font-size:45px}
 }
 </style>
 </head>
@@ -593,7 +563,7 @@ footer {
 
   <article class="photo-card">
    <img src="images/photo1.jpg" alt="Memory one">
-   <div class="photo-caption">A little moment ♡</div>
+   <div class="photo-caption">Cutie Riri ♡</div>
    <div class="photo-number">MEMORY 01</div>
   </article>
 
@@ -630,17 +600,7 @@ footer {
  </div>
 </section>
 
-<section class="checker-section">
- <div class="checker-inner">
-  <h2>You're My Favorite Gift</h2>
-  <p>
-   This Christmas, I don't need anything extravagant.
-   Having someone who makes my ordinary days special
-   is already something worth being thankful for.
-   And I'm really glad that person is you.
-  </p>
- </div>
-</section>
+<!-- THE THIRD SLIDE HAS BEEN REMOVED -->
 
 <section class="memories" id="memories">
 
@@ -752,19 +712,4 @@ function createSnow() {
  snowflake.style.setProperty("--drift", drift);
  snowflake.style.opacity = 0.4 + Math.random() * 0.6;
 
- snowContainer.appendChild(snowflake);
-
- setTimeout(() => {
-  snowflake.remove();
- }, duration * 1000);
-}
-
-setInterval(createSnow, 180);
-
-for(let i = 0; i < 35; i++) {
- setTimeout(createSnow, i * 100);
-}
-</script>
-
-</body>
-</html>
+ snowContainer.appendChild(snow
