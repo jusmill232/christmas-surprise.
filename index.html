@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #8b0000, #d62828);
+            font-family: Georgia, serif;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            padding: 40px 25px;
+            border: 1px solid rgba(255,255,255,.5);
+            border-radius: 20px;
+            background: rgba(255,255,255,.12);
+            box-shadow: 0 10px 40px rgba(0,0,0,.2);
+        }
+
+        h1 {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        button {
+            padding: 14px 25px;
+            border: none;
+            border-radius: 30px;
+            background: #fff;
+            color: #a00000;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #message {
+            display: none;
+            margin-top: 25px;
+            line-height: 1.8;
+        }
+
+        .tree {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="tree">🎄</div>
+
+        <h1>Merry Christmas!</h1>
+
+        <p>
+            I have a little surprise for you.
+            Something special made just for you. ❤️
+        </p>
+
+        <button onclick="openGift()">
+            Open your gift 🎁
+        </button>
+
+        <div id="message">
+            <h2>To my favorite person ❤️</h2>
+            <p>
+                Merry Christmas!
+                Thank you for making my days special.
+                I hope this little surprise makes you smile.
+                You deserve all the happiness in the world.
+            </p>
+            <h2>With love ❤️</h2>
+        </div>
+
+    </div>
+
+    <script>
+        function openGift() {
+            document.getElementById("message").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
