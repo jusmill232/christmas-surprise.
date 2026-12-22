@@ -2,107 +2,267 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Merry Christmas ❤️</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Christmas Surprise ❤️</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #8b0000, #d62828);
-            font-family: Georgia, serif;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #fff0f3, #ffe0e8);
+    color: #813b50;
+    text-align: center;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
 
-        .container {
-            max-width: 500px;
-            padding: 40px 25px;
-            border: 1px solid rgba(255,255,255,.5);
-            border-radius: 20px;
-            background: rgba(255,255,255,.12);
-            box-shadow: 0 10px 40px rgba(0,0,0,.2);
-        }
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 10;
+}
 
-        h1 {
-            font-size: 38px;
-            margin-bottom: 20px;
-        }
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
 
-        p {
-            font-size: 17px;
-            line-height: 1.8;
-            margin-bottom: 25px;
-        }
+.container {
+    max-width: 650px;
+    margin: 60px auto;
+    padding: 35px 22px;
+}
 
-        button {
-            padding: 14px 25px;
-            border: none;
-            border-radius: 30px;
-            background: #fff;
-            color: #a00000;
-            font-size: 16px;
-            cursor: pointer;
-        }
+.tag {
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
 
-        #message {
-            display: none;
-            margin-top: 25px;
-            line-height: 1.8;
-        }
+h1 {
+    font-size: clamp(32px, 8vw, 52px);
+    margin-bottom: 15px;
+}
 
-        .tree {
-            font-size: 65px;
-            margin-bottom: 15px;
-        }
-    </style>
+.subtitle {
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: rgba(255,255,255,.75);
+    border-radius: 25px;
+    padding: 30px 20px;
+    box-shadow: 0 10px 35px rgba(180,80,110,.12);
+    margin-bottom: 25px;
+}
+
+.gift {
+    font-size: 95px;
+    cursor: pointer;
+    display: inline-block;
+    transition: .4s;
+}
+
+.gift:hover {
+    transform: scale(1.15) rotate(-8deg);
+}
+
+button {
+    border: none;
+    padding: 14px 24px;
+    border-radius: 30px;
+    background: #d85c7d;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 8px;
+    transition: .3s;
+}
+
+button:hover {
+    background: #ad3f60;
+    transform: translateY(-3px);
+}
+
+.hidden {
+    display: none;
+}
+
+#letter {
+    line-height: 2;
+    text-align: left;
+    margin-top: 20px;
+    white-space: pre-line;
+    animation: appear .8s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.memory {
+    background: #fff;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 35px;
+    min-height: 115px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+}
+
+.memory small {
+    font-size: 12px;
+}
+
+footer {
+    margin-top: 35px;
+    font-size: 13px;
+}
+</style>
 </head>
 
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <div class="tree">🎄</div>
+    <p class="tag">A LITTLE CHRISTMAS SURPRISE</p>
 
-        <h1>Merry Christmas!</h1>
+    <h1>Merry Christmas, My Love! ❤️</h1>
 
-        <p>
-            I have a little surprise for you.
-            Something special made just for you. ❤️
+    <p class="subtitle">
+        I made something special for someone special.
+        Are you ready to open your surprise?
+    </p>
+
+    <section class="card">
+        <h2>Your Christmas Gift 🎁</h2>
+        <br>
+        <div class="gift" onclick="openGift()">🎁</div>
+        <p id="giftText">Tap the gift to open it!</p>
+    </section>
+
+    <section class="card hidden" id="letterCard">
+        <h2>💌 A Letter For You</h2>
+        <br>
+        <button onclick="showLetter()">Open my letter</button>
+
+        <div id="letter" class="hidden">
+My Dearest,
+
+Merry Christmas!
+
+I just wanted to remind you how special you are to me.
+
+Thank you for being part of my life and for making ordinary days feel wonderful.
+
+I hope this Christmas brings you happiness, warmth, and countless reasons to smile.
+
+This little website may be made of code, but every little detail comes with love.
+
+You are one of my favorite gifts.
+
+With love,
+Your person ❤️
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Little Things That Make Me Smile ✨</h2>
+
+        <div class="gallery">
+            <div class="memory">🌷<small>Your smile</small></div>
+            <div class="memory">💗<small>Our memories</small></div>
+            <div class="memory">🌙<small>Our conversations</small></div>
+            <div class="memory">🎄<small>Christmas with you</small></div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>One Last Surprise ❤️</h2>
+        <p style="margin:15px">
+            There's something I want you to remember...
         </p>
 
-        <button onclick="openGift()">
-            Open your gift 🎁
+        <button onclick="finalSurprise()">
+            Click for a secret 💝
         </button>
 
-        <div id="message">
-            <h2>To my favorite person ❤️</h2>
-            <p>
-                Merry Christmas!
-                Thank you for making my days special.
-                I hope this little surprise makes you smile.
-                You deserve all the happiness in the world.
-            </p>
-            <h2>With love ❤️</h2>
-        </div>
+        <h2 id="secret" class="hidden" style="margin-top:20px">
+            No matter how many Christmases pass,
+            I'm grateful to have you in my life. ❤️
+        </h2>
+    </section>
 
-    </div>
+    <footer>
+        Made with love, just for you. 🎄
+        <br><br>
+        Merry Christmas! ❤️
+    </footer>
 
-    <script>
-        function openGift() {
-            document.getElementById("message").style.display = "block";
-        }
-    </script>
+</div>
+
+<script>
+
+// Falling snow
+for (let i = 0; i < 35; i++) {
+    let snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+    snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+    snow.style.animationDelay = Math.random() * 5 + "s";
+
+    document.body.appendChild(snow);
+}
+
+// Gift opening
+function openGift() {
+    document.getElementById("giftText").innerHTML =
+        "Surprise! 🎉 A little something made with love!";
+
+    document.getElementById("letterCard").classList.remove("hidden");
+
+    document.getElementById("giftText").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+// Love letter
+function showLetter() {
+    document.getElementById("letter").classList.remove("hidden");
+}
+
+// Secret message
+function finalSurprise() {
+    document.getElementById("secret").classList.remove("hidden");
+}
+
+</script>
 
 </body>
 </html>
