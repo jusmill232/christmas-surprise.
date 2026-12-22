@@ -5,287 +5,703 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Riri ♡</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --red:#8f102b;
-  --dark:#570d24;
-  --cherry:#bd2446;
-  --pink:#f3a9bd;
-  --light:#ffdce6;
-  --rose:#e87998;
-  --cream:#fff0e7;
-  --gold:#e9c18b;
+:root{
+ --wine:#570b20;
+ --red:#a71939;
+ --cherry:#c52b4d;
+ --pink:#f5aabd;
+ --blush:#ffdae3;
+ --cream:#fff0e5;
+ --gold:#e6c18b;
 }
+
 *{box-sizing:border-box}
+
 html{scroll-behavior:smooth}
+
 body{
  margin:0;
+ background:#690d29;
  color:var(--cream);
  font-family:'DM Sans',sans-serif;
- background:
-   radial-gradient(circle at 10% 10%,#c83c5e 0,transparent 25%),
-   radial-gradient(circle at 90% 70%,#a51c3e 0,transparent 30%),
-   linear-gradient(135deg,#4d0b20,#8d1231 48%,#5c0c25);
  overflow-x:hidden;
 }
+
+/* BACKGROUND */
 body:before{
  content:"";
- position:fixed;inset:0;pointer-events:none;z-index:-1;
- opacity:.15;
- background-image:
-  linear-gradient(45deg,#f8b7c9 25%,transparent 25%),
-  linear-gradient(-45deg,#f8b7c9 25%,transparent 25%),
-  linear-gradient(45deg,transparent 75%,#f8b7c9 75%),
-  linear-gradient(-45deg,transparent 75%,#f8b7c9 75%);
- background-size:38px 38px;
- background-position:0 0,0 19px,19px -19px,-19px 0;
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ background:
+ repeating-linear-gradient(45deg,
+ #83112e 0px,#83112e 15px,
+ #a71c3b 15px,#a71c3b 30px);
 }
-a{color:inherit}
+
+body:after{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ background:radial-gradient(circle,#e94d70 1px,transparent 2px);
+ background-size:28px 28px;
+ opacity:.13;
+ pointer-events:none;
+}
+
 button{font:inherit;cursor:pointer}
-.topbar{
- display:flex;justify-content:space-between;align-items:center;
- padding:18px 5vw;border-bottom:1px solid #ffc4d044;
- background:#4b091dcc;backdrop-filter:blur(12px);
- position:sticky;top:0;z-index:20;
+
+a{color:inherit;text-decoration:none}
+
+/* TOP HEADER */
+header{
+ background:#4b091dcc;
+ border-bottom:3px solid #e9a0b4;
+ padding:15px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ position:sticky;
+ top:0;
+ z-index:20;
+ backdrop-filter:blur(12px);
 }
-.brand{font-family:'Great Vibes';font-size:34px;color:#ffd5df}
-.brand span{color:var(--gold)}
-.nav{display:flex;gap:22px;font-size:12px;letter-spacing:2px;text-transform:uppercase}
-.nav a{text-decoration:none;opacity:.8}
-.nav a:hover{color:var(--pink)}
+
+.logo{
+ font:36px 'Great Vibes';
+ color:#ffd5df;
+}
+
+.logo span{color:var(--gold)}
+
+nav{
+ display:flex;
+ gap:25px;
+ font-size:11px;
+ letter-spacing:2px;
+ text-transform:uppercase;
+}
+
+nav a:hover{color:#ffb8cb}
+
+/* GARLAND */
+.garland{
+ height:32px;
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ background:#6c0c27;
+ border-bottom:2px dashed #e8a0b4;
+}
+
+.bulb{
+ width:11px;
+ height:15px;
+ border-radius:50%;
+ background:#ffd4a0;
+ box-shadow:0 0 14px #ffd4a0;
+ animation:glow 1.5s infinite alternate;
+}
+
+.bulb:nth-child(2n){background:#f6a7c0;box-shadow:0 0 14px #f6a7c0}
+.bulb:nth-child(3n){background:#d6dfaa;box-shadow:0 0 14px #d6dfaa}
+
+@keyframes glow{to{opacity:.45;transform:scale(.8)}}
+
+/* COMMON */
+.section{
+ padding:75px 6%;
+}
+
+.heading{
+ text-align:center;
+ margin-bottom:35px;
+}
+
+.heading small{
+ letter-spacing:4px;
+ color:#ffc3d2;
+ text-transform:uppercase;
+ font-size:10px;
+}
+
+.heading h2{
+ font:clamp(42px,5vw,65px) 'Great Vibes';
+ color:#ffd0dd;
+ margin:8px 0;
+}
+
+.heading p{
+ font-size:13px;
+ color:#f6c8d4;
+}
+
+/* HERO */
 .hero{
- min-height:85vh;display:grid;grid-template-columns:1.05fr .95fr;
- align-items:center;gap:5vw;padding:65px 8vw;
+ min-height:680px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ align-items:center;
+ gap:5%;
+ padding:65px 8%;
+ background:
+ linear-gradient(90deg,#6d0c28ed,#9b1737d9),
+ repeating-linear-gradient(45deg,#9e1a3a 0 20px,#8c1230 20px 40px);
  position:relative;
+ overflow:hidden;
 }
-.hero-copy{max-width:650px}
-.eyebrow{
- display:inline-block;padding:9px 18px;border:1px solid var(--pink);
- border-radius:30px;color:#ffd5df;letter-spacing:3px;font-size:11px;
- text-transform:uppercase;background:#ffffff12;
+
+.hero:after{
+ content:"✿  ♡  ✧  ✿  ♡  ✧  ✿";
+ position:absolute;
+ bottom:15px;
+ width:100%;
+ text-align:center;
+ color:#ffc0d0;
+ letter-spacing:20px;
+ opacity:.6;
 }
-h1{
- font-family:'Great Vibes';font-weight:400;
- font-size:clamp(65px,9vw,125px);line-height:.95;
- color:#ffd0dd;margin:25px 0 15px;
- text-shadow:4px 5px 0 #4e0b21;
+
+.hero-copy{position:relative;z-index:2}
+
+.hero-tag{
+ display:inline-block;
+ border:1px solid #ffc0d0;
+ padding:10px 19px;
+ border-radius:30px;
+ color:#ffd5df;
+ font-size:11px;
+ letter-spacing:3px;
 }
-.hero-copy p{font-size:15px;line-height:1.9;color:#ffe2e9;max-width:470px}
-.primary{
- border:0;border-radius:40px;padding:15px 28px;
- color:#641029;background:linear-gradient(135deg,#ffdce6,#ee9db5);
- font-weight:800;box-shadow:0 7px 0 #4d0a20;
+
+.hero h1{
+ font:clamp(75px,10vw,135px)/.9 'Great Vibes';
+ color:#ffd0dd;
+ margin:35px 0 20px;
+ text-shadow:5px 6px 0 #4d071c;
+}
+
+.hero h1 span{
+ color:#f5aabd;
+}
+
+.hero-copy p{
+ max-width:470px;
+ line-height:2;
+ color:#ffe2e9;
+ font-size:14px;
+}
+
+.button{
+ background:#ffd4df;
+ color:#76112d;
+ border:2px solid #fff0e5;
+ border-radius:5px;
+ padding:15px 25px;
+ font-weight:800;
+ box-shadow:5px 5px 0 #4d071c;
  transition:.2s;
 }
-.primary:hover{transform:translateY(-3px);box-shadow:0 10px 0 #4d0a20}
-.hero-art{
- min-height:470px;display:grid;place-items:center;position:relative;
+
+.button:hover{
+ transform:translate(-2px,-3px);
+ box-shadow:8px 8px 0 #4d071c;
 }
-.frame{
- width:min(420px,90%);padding:15px;background:#f9d4dc;
- transform:rotate(3deg);box-shadow:15px 20px 0 #3f081c88;
+
+/* HERO SCRAPBOOK CARD */
+.hero-display{
+ display:flex;
+ justify-content:center;
+ align-items:center;
  position:relative;
+ min-height:470px;
 }
-.frame:before{
- content:"";position:absolute;inset:7px;border:1px dashed #9b4055;pointer-events:none;
+
+.main-card{
+ width:min(440px,90%);
+ padding:17px;
+ background:#f8d4dc;
+ transform:rotate(2deg);
+ box-shadow:15px 18px 0 #3c061b99;
 }
-.frame-inner{
- min-height:370px;background:
-  linear-gradient(#9e1836aa,#9e1836aa),
-  repeating-linear-gradient(45deg,#f5b6c6 0 12px,#fff0e8 12px 24px);
- display:flex;flex-direction:column;justify-content:center;align-items:center;
- text-align:center;padding:30px;color:white;
+
+.main-card-inner{
+ border:2px dashed #b55c72;
+ background:
+ repeating-linear-gradient(45deg,#fff0e9 0 15px,#f5d2d9 15px 30px);
+ min-height:380px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:25px;
+ color:#8d1736;
 }
-.big-heart{font-size:85px;filter:drop-shadow(4px 5px 0 #72102b);animation:pulse 2s infinite}
-.frame-inner h2{font-family:'Great Vibes';font-size:48px;margin:10px}
-.frame-inner p{font-family:'Playfair Display';font-style:italic}
+
+.main-card-inner .tree{font-size:65px}
+.main-card-inner h2{
+ font:56px 'Great Vibes';
+ margin:10px;
+}
+.main-card-inner p{
+ font:italic 15px 'Playfair Display';
+}
+
 .sticker{
- position:absolute;font-size:50px;filter:drop-shadow(3px 4px 0 #4e0b21);
+ position:absolute;
+ font-size:55px;
+ z-index:3;
+ filter:drop-shadow(3px 4px 0 #4c0b21);
 }
-.s1{top:5%;left:3%;transform:rotate(-15deg)}
-.s2{bottom:6%;right:2%;transform:rotate(12deg)}
-.s3{top:12%;right:3%;font-size:32px}
-@keyframes pulse{50%{transform:scale(1.13)}}
-.section{padding:75px 7vw}
-.section-heading{text-align:center;margin-bottom:38px}
-.section-heading small{letter-spacing:4px;color:#ffc3d2;text-transform:uppercase}
-.section-heading h2{font:52px 'Great Vibes';color:#ffd2df;margin:8px}
-.section-heading p{color:#f7cbd5;font-size:13px}
+
+.sticker.one{top:5%;left:3%;transform:rotate(-15deg)}
+.sticker.two{bottom:6%;right:0;transform:rotate(15deg)}
+.sticker.three{top:10%;right:5%;font-size:35px}
+
+/* SCRAPBOOK STRIP */
+.scrapbook{
+ background:#790f2c;
+ border-top:5px double #f4a9bd;
+ border-bottom:5px double #f4a9bd;
+}
+
 .scrap-grid{
- display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
- max-width:1200px;margin:auto;
+ max-width:1250px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:25px;
 }
-.scrap{
- min-height:260px;background:#f9dce2;color:#75132e;
- padding:13px;box-shadow:8px 10px 0 #41091c88;
- transform:rotate(var(--tilt,0deg));transition:.25s;
+
+.paper{
+ background:#f8dce0;
+ color:#78152f;
+ padding:12px;
+ box-shadow:8px 10px 0 #3e071b99;
+ transition:.3s;
 }
-.scrap:hover{transform:rotate(0) translateY(-8px)}
-.scrap-inner{
- height:100%;min-height:230px;padding:22px;
- border:1px dashed #b95c73;
+
+.paper:hover{transform:translateY(-8px) rotate(0deg)!important}
+
+.paper:nth-child(odd){transform:rotate(-2deg)}
+.paper:nth-child(even){transform:rotate(2deg)}
+
+.paper-inner{
+ min-height:250px;
+ border:1px dashed #b75c73;
  background:
-  repeating-linear-gradient(45deg,#f7d2d9 0 10px,#fff0e9 10px 20px);
- display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+ repeating-linear-gradient(45deg,#f7d4db 0 12px,#fff0e9 12px 24px);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:20px;
 }
-.scrap .emoji{font-size:55px}
-.scrap h3{font:29px 'Great Vibes';margin:12px 0 5px}
-.scrap p{font-size:12px;line-height:1.7;margin:0}
-.scrap:nth-child(2){--tilt:2deg}
-.scrap:nth-child(3){--tilt:-2deg}
-.scrap:nth-child(4){--tilt:1deg}
-.scrap:nth-child(5){--tilt:-1deg}
-.scrap:nth-child(6){--tilt:2deg}
-.red-band{
- background:linear-gradient(120deg,#570b23,#a51a3c,#650c29);
- border-top:3px solid #e99bb0;border-bottom:3px solid #e99bb0;
- padding:60px 7vw;text-align:center;
- position:relative;overflow:hidden;
+
+.paper .symbol{font-size:55px}
+
+.paper h3{
+ font:34px 'Great Vibes';
+ margin:10px 0;
 }
-.red-band:before,.red-band:after{
- content:"✿  ♡  ✧  ♡  ✿  ♡  ✧  ♡  ✿";
- display:block;color:#f4a9bd;letter-spacing:15px;font-size:23px;opacity:.6;
+
+.paper p{
+ font-size:12px;
+ line-height:1.8;
+ margin:0;
 }
-.red-band h2{font:55px 'Great Vibes';color:#ffd4df;margin:20px}
-.red-band p{max-width:650px;margin:auto;line-height:1.8;color:#ffe4eb}
-.letter-section{padding:85px 7vw}
-.letter-wrap{
- max-width:950px;margin:auto;background:#f8dfe2;color:#642039;
- padding:16px;box-shadow:12px 15px 0 #3e081b99;transform:rotate(-.5deg);
+
+/* CHECKERBOARD */
+.checker-section{
+ background:
+ repeating-linear-gradient(90deg,#f5aabb 0 25px,#fff0e7 25px 50px),
+ repeating-linear-gradient(0deg,#f5aabb 0 25px,#fff0e7 25px 50px);
+ background-blend-mode:multiply;
+ padding:18px;
 }
-.letter-paper{
+
+.checker-inner{
+ background:#810f2c;
+ padding:65px 7%;
+ text-align:center;
+ border:5px solid #f6c2ce;
+ outline:2px dashed #fff0e7;
+ outline-offset:-12px;
+}
+
+.checker-inner h2{
+ font:65px 'Great Vibes';
+ color:#ffd3de;
+ margin:0 0 15px;
+}
+
+.checker-inner p{
+ max-width:650px;
+ margin:auto;
+ line-height:2;
+ color:#ffe4eb;
+}
+
+/* MEMORY PHOTO AREA */
+.memories{
+ background:#5b0b22;
+}
+
+.memory-layout{
+ max-width:1050px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:1.2fr .8fr;
+ gap:30px;
+ align-items:center;
+}
+
+.photo-board{
+ background:#f6d7dc;
+ padding:15px;
+ box-shadow:10px 12px 0 #310516;
+ transform:rotate(-1deg);
+}
+
+.photo-board-inner{
+ background:#f0b6c4;
+ padding:15px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.photo-placeholder{
+ min-height:180px;
+ background:
+ linear-gradient(#83122e66,#83122e66),
+ repeating-linear-gradient(45deg,#f8d6de 0 10px,#e98ca5 10px 20px);
+ border:5px solid #fff0e7;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ font-size:40px;
+}
+
+.photo-placeholder span{
+ font:italic 12px 'Playfair Display';
+ color:white;
+}
+
+.photo-placeholder.wide{grid-column:span 2;min-height:130px}
+
+.memory-note{
+ background:#f8dce0;
+ padding:30px;
+ color:#71132d;
+ border:8px solid #eaa0b3;
+ outline:2px dashed #fff0e7;
+ outline-offset:-15px;
+ transform:rotate(2deg);
+}
+
+.memory-note h3{
+ font:42px 'Great Vibes';
+ margin:0 0 12px;
+}
+
+.memory-note p{
+ font:14px/1.9 'Playfair Display';
+}
+
+/* LETTER */
+.letter-section{
+ background:
+ linear-gradient(#72102bdf,#72102bdf),
+ repeating-linear-gradient(45deg,#a41a3b 0 20px,#80112f 20px 40px);
+ padding:85px 7%;
+}
+
+.envelope{
+ max-width:950px;
+ margin:auto;
+ background:#f7d4db;
+ padding:17px;
+ box-shadow:12px 15px 0 #39061a;
+}
+
+.letter{
+ background:#fff0e7;
+ color:#65253a;
+ border:2px dashed #bd7185;
  padding:clamp(25px,5vw,65px);
- border:2px solid #c77b8b;outline:1px dashed #c77b8b;outline-offset:-9px;
- background:
-  radial-gradient(circle at top right,#f4bdca 0,transparent 30%),
-  #fff0e9;
 }
-.letter-paper .date{text-align:right;font-size:11px;letter-spacing:2px;color:#a04a62}
-.letter-paper h2{font:52px 'Great Vibes';text-align:center;color:#a11d40}
-.letter-paper p{font:15px/2 'Playfair Display',serif;color:#683346}
-.signature{font:38px 'Great Vibes';color:#a11d40;text-align:right;margin-top:25px}
+
+.letter .date{
+ text-align:right;
+ font-size:10px;
+ letter-spacing:3px;
+ color:#a04c65;
+}
+
+.letter h2{
+ text-align:center;
+ font:58px 'Great Vibes';
+ color:#a31c40;
+ margin:15px 0 35px;
+}
+
+.letter p{
+ font:15px/2 'Playfair Display',serif;
+ margin:0 0 20px;
+}
+
+.signature{
+ text-align:right;
+ font:42px 'Great Vibes';
+ color:#a31c40;
+ margin-top:30px;
+}
+
+/* FINAL */
 .final{
- padding:90px 7vw;text-align:center;
- background:linear-gradient(135deg,#a51b3c,#5a0b24);
+ text-align:center;
+ padding:100px 20px;
+ background:
+ radial-gradient(circle at center,#b52247,#650c27 70%);
+ border-top:5px double #f4a9bd;
 }
-.final h2{font:clamp(55px,8vw,90px) 'Great Vibes';color:#ffd2df;margin:0}
-.final p{color:#ffe5eb;line-height:1.8}
-.footer{padding:22px;text-align:center;background:#42091c;color:#e9aabd;font-size:11px;letter-spacing:2px}
-.floating{
- position:fixed;top:-30px;z-index:30;pointer-events:none;
+
+.final .icons{font-size:55px}
+
+.final h2{
+ font:clamp(55px,8vw,95px) 'Great Vibes';
+ color:#ffd1de;
+ margin:15px 0;
+}
+
+.final p{color:#ffe3eb;line-height:2}
+
+footer{
+ text-align:center;
+ padding:25px;
+ background:#3e0719;
+ color:#eaa4b8;
+ font-size:10px;
+ letter-spacing:3px;
+}
+
+/* FALLING DECOR */
+.fall{
+ position:fixed;
+ top:-30px;
+ z-index:30;
+ pointer-events:none;
  animation:fall linear forwards;
 }
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
-@media(max-width:760px){
- .topbar{padding:14px 5vw}.nav{gap:10px;font-size:9px}
- .hero{grid-template-columns:1fr;padding:55px 7vw;min-height:auto}
- .hero-art{min-height:400px}
- .scrap-grid{grid-template-columns:repeat(2,1fr);gap:13px}
- .scrap{min-height:220px;padding:8px}
- .scrap-inner{min-height:200px;padding:12px}
- .scrap h3{font-size:24px}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg);opacity:0}
 }
+
+@media(max-width:760px){
+ header{padding:12px 5%}
+ nav{gap:12px;font-size:9px}
+ .hero{grid-template-columns:1fr;padding:60px 7%}
+ .hero-display{min-height:420px}
+ .scrap-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+ .paper-inner{min-height:210px;padding:12px}
+ .memory-layout{grid-template-columns:1fr}
+}
+
 @media(max-width:430px){
- .nav a:nth-child(2){display:none}
- .scrap-grid{grid-template-columns:1fr 1fr}
- .section{padding:55px 5vw}
+ nav a:nth-child(2){display:none}
+ .scrap-grid{grid-template-columns:1fr}
+ .paper-inner{min-height:190px}
+ .checker-inner h2{font-size:45px}
 }
 </style>
 </head>
 
 <body>
-<header class="topbar">
- <div class="brand">Strawberry <span>♡</span></div>
- <nav class="nav">
+
+<header>
+ <div class="logo">Strawberry <span>♡</span></div>
+ <nav>
   <a href="#home">Home</a>
   <a href="#surprise">Surprise</a>
-  <a href="#letter">My Letter</a>
+  <a href="#memories">Memories</a>
+  <a href="#letter">Letter</a>
  </nav>
 </header>
 
-<main>
+<div class="garland">
+ <i class="bulb"></i><i class="bulb"></i>
+ <i class="bulb"></i><i class="bulb"></i>
+ <i class="bulb"></i><i class="bulb"></i>
+ <i class="bulb"></i><i class="bulb"></i>
+ <i class="bulb"></i><i class="bulb"></i>
+ <i class="bulb"></i><i class="bulb"></i>
+</div>
+
 <section class="hero" id="home">
+
  <div class="hero-copy">
-  <span class="eyebrow">✧ A little Christmas surprise ✧</span>
-  <h1>For You,<br>My Riri</h1>
+  <span class="hero-tag">✧ A CHRISTMAS SURPRISE FOR YOU ✧</span>
+
+  <h1>Merry Christmas,<br><span>Riri ♡</span></h1>
+
   <p>
-   A little corner of the internet made with love, a little creativity,
-   and a whole lot of thought. This one's just for you.
+   I made a little something for you. A small digital scrapbook
+   filled with love, memories, Christmas magic, and words
+   that come straight from my heart.
   </p>
-  <button class="primary" onclick="document.querySelector('#surprise').scrollIntoView({behavior:'smooth'})">
+
+  <button class="button" onclick="document.getElementById('surprise').scrollIntoView({behavior:'smooth'})">
    Open your surprise ♡
   </button>
  </div>
- <div class="hero-art">
-  <span class="sticker s1">✿</span>
-  <span class="sticker s2">♡</span>
-  <span class="sticker s3">✧</span>
-  <div class="frame">
-   <div class="frame-inner">
-    <div class="big-heart">♥</div>
-    <h2>Merry Christmas</h2>
-    <p>To my favorite person in the world</p>
-    <div>✧ ⋆｡˚ ♡ ˚｡⋆ ✧</div>
+
+ <div class="hero-display">
+  <span class="sticker one">✿</span>
+  <span class="sticker two">🎀</span>
+  <span class="sticker three">✧</span>
+
+  <div class="main-card">
+   <div class="main-card-inner">
+    <div class="tree">🎄</div>
+    <h2>My Love</h2>
+    <p>A little gift made just for you.</p>
+    <div style="font-size:25px">♡ ✧ ♡ ✧ ♡</div>
    </div>
   </div>
  </div>
+
 </section>
 
-<section class="section" id="surprise">
- <div class="section-heading">
-  <small>made with love, just for you</small>
-  <h2>Little Pieces of Us</h2>
-  <p>Every little detail has a little meaning. ♡</p>
+<section class="section scrapbook" id="surprise">
+
+ <div class="heading">
+  <small>♡ a collection of little things ♡</small>
+  <h2>Our Little Scrapbook</h2>
+  <p>Six little pages, one very special person.</p>
  </div>
 
  <div class="scrap-grid">
-  <article class="scrap"><div class="scrap-inner">
-   <div class="emoji">🎀</div><h3>A Little Surprise</h3>
-   <p>Something small, but made with a whole lot of love.</p>
-  </div></article>
-  <article class="scrap"><div class="scrap-inner">
-   <div class="emoji">💌</div><h3>Words for You</h3>
-   <p>Things I don't always know how to say out loud.</p>
-  </div></article>
-  <article class="scrap"><div class="scrap-inner">
-   <div class="emoji">🌷</div><h3>My Favorite Girl</h3>
-   <p>Thank you for making ordinary days feel special.</p>
-  </div></article>
-  <article class="scrap"><div class="scrap-inner">
-   <div class="emoji">📸</div><h3>Our Memories</h3>
-   <p>More moments, more laughter, and more memories to come.</p>
-  </div></article>
-  <article class="scrap"><div class="scrap-inner">
-   <div class="emoji">🧸</div><h3>Always Us</h3>
-   <p>Learning, growing, and finding our way together.</p>
-  </div></article>
-  <article class="scrap"><div class="scrap-inner">
-   <div class="emoji">❤️</div><h3>With Love</h3>
-   <p>A little reminder that you're appreciated every day.</p>
-  </div></article>
+
+  <article class="paper">
+   <div class="paper-inner">
+    <div class="symbol">💌</div>
+    <h3>Dear My Love</h3>
+    <p>A letter filled with things I want you to know.</p>
+   </div>
+  </article>
+
+  <article class="paper">
+   <div class="paper-inner">
+    <div class="symbol">🌷</div>
+    <h3>Flowers for You</h3>
+    <p>Because you deserve all the little beautiful things.</p>
+   </div>
+  </article>
+
+  <article class="paper">
+   <div class="paper-inner">
+    <div class="symbol">📷</div>
+    <h3>Our Memories</h3>
+    <p>Little moments that I hope we never forget.</p>
+   </div>
+  </article>
+
+  <article class="paper">
+   <div class="paper-inner">
+    <div class="symbol">🎀</div>
+    <h3>A Tiny Surprise</h3>
+    <p>Wrapped in ribbons and made with love.</p>
+   </div>
+  </article>
+
+  <article class="paper">
+   <div class="paper-inner">
+    <div class="symbol">🧸</div>
+    <h3>Always Us</h3>
+    <p>Still learning, growing, and making memories.</p>
+   </div>
+  </article>
+
+  <article class="paper">
+   <div class="paper-inner">
+    <div class="symbol">❤️</div>
+    <h3>My Favorite</h3>
+    <p>A little reminder of how much you mean to me.</p>
+   </div>
+  </article>
+
  </div>
 </section>
 
-<section class="red-band">
- <h2>You're My Favorite Gift</h2>
- <p>
-  Not everything needs to be wrapped in ribbons or placed under a tree.
-  Sometimes the best gifts are the people who make life brighter just by being in it.
- </p>
+<section class="checker-section">
+ <div class="checker-inner">
+  <h2>You're My Favorite Gift</h2>
+  <p>
+   This Christmas, I don't need anything extravagant.
+   Having someone who makes my ordinary days special
+   is already something worth being thankful for.
+   And I'm really glad that person is you.
+  </p>
+ </div>
+</section>
+
+<section class="section memories" id="memories">
+
+ <div class="heading">
+  <small>little moments, endless memories</small>
+  <h2>Our Memory Wall</h2>
+  <p>Replace these spaces with your favorite pictures together!</p>
+ </div>
+
+ <div class="memory-layout">
+
+  <div class="photo-board">
+   <div class="photo-board-inner">
+    <div class="photo-placeholder">♡</div>
+    <div class="photo-placeholder">🌷</div>
+    <div class="photo-placeholder wide">
+     <span>YOUR FAVORITE MEMORIES ♡</span>
+    </div>
+   </div>
+  </div>
+
+  <div class="memory-note">
+   <h3>Little Things...</h3>
+   <p>
+    The conversations, the laughter, the silly moments,
+    the random updates, and even the little disagreements.
+    They're all part of our story, and I'm grateful for
+    the memories we've made together.
+   </p>
+   <p style="text-align:right;font-size:24px">♡ ♡ ♡</p>
+  </div>
+
+ </div>
 </section>
 
 <section class="letter-section" id="letter">
- <div class="section-heading">
-  <small>open when you have a little time</small>
-  <h2>A Letter for Riri</h2>
-  <p>Some words from my heart to yours.</p>
+
+ <div class="heading">
+  <small>open this whenever you need a reminder</small>
+  <h2>A Letter From My Heart</h2>
+  <p>Take your time reading this, okay? ♡</p>
  </div>
 
- <div class="letter-wrap">
-  <div class="letter-paper">
-   <div class="date">CHRISTMAS · WITH LOVE</div>
+ <div class="envelope">
+  <div class="letter">
+
+   <div class="date">DECEMBER · WITH LOVE</div>
+
    <h2>Dear, My Love</h2>
 
    <p>Hi, Riri. Ahmm, yap, ayp! HAHAHA. This little something is especially for you. I actually made this while you were at school, and not gonna lie, I learned a few new things along the way. But more than learning something new, what made this special was knowing that I was creating something with you in mind. Every little detail, every bit of effort, and every line of code was made because I wanted to give you something that would remind you how important you are to me. It may just be a simple design, but the feelings behind it are anything but simple.</p>
@@ -306,39 +722,48 @@ h1{
 
    <p>I love you, so, so much. More than this little project could ever express. &lt;333</p>
 
-   <div class="signature">Yours, always ♡</div>
+   <div class="signature">With all my love ♡</div>
+
   </div>
  </div>
 </section>
 
 <section class="final">
- <div style="font-size:48px">🎄 💗 🎀</div>
+ <div class="icons">🎄 💗 🎀</div>
  <h2>Merry Christmas, Riri!</h2>
- <p>Thank you for being one of the loveliest parts of my life.</p>
- <button class="primary" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-  Back to the beginning ♡
+ <p>
+  Here's to more laughter, more memories,<br>
+  and more beautiful moments together.
+ </p>
+ <button class="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  Read it all again ♡
  </button>
 </section>
-</main>
 
-<footer class="footer">
- MADE WITH LOVE · JUST FOR RIRI · CHRISTMAS ♡
+<footer>
+ MADE WITH LOVE · FOR RIRI · CHRISTMAS ♡
 </footer>
 
 <script>
-const symbols=["♡","♥","✿","❀","✧"];
-function makeFalling(){
+const decorations=["♡","♥","✿","❀","✧","🎀"];
+
+function createFalling(){
  const item=document.createElement("span");
- item.className="floating";
- item.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+ item.className="fall";
+ item.textContent=decorations[
+  Math.floor(Math.random()*decorations.length)
+ ];
  item.style.left=Math.random()*100+"vw";
- item.style.fontSize=(12+Math.random()*20)+"px";
- item.style.color=Math.random()>.5?"#ffc4d4":"#f1c98d";
+ item.style.fontSize=(13+Math.random()*20)+"px";
+ item.style.color=Math.random()>.5?"#ffd0dd":"#e9c18b";
  item.style.animationDuration=(5+Math.random()*6)+"s";
  document.body.appendChild(item);
+
  setTimeout(()=>item.remove(),11000);
 }
-setInterval(makeFalling,450);
+
+setInterval(createFalling,500);
 </script>
+
 </body>
 </html>
